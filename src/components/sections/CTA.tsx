@@ -48,7 +48,7 @@ export default function CTA() {
             {button}
           </a>
           <a
-            href="/schedule"
+            href="/directions"
             className="rounded-full border border-white/30 px-8 py-4 text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:bg-white hover:text-ink"
           >
             Попробовать тренировку

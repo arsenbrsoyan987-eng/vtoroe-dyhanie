@@ -1,7 +1,6 @@
 import Hero from '../components/sections/Hero';
 import About from '../components/sections/About';
 import Directions from '../components/sections/Directions';
-import UpcomingTrainings from '../components/sections/UpcomingTrainings';
 import Trainers from '../components/sections/Trainers';
 import Events from '../components/sections/Events';
 import Testimonials from '../components/sections/Testimonials';
@@ -20,7 +19,6 @@ export default function HomePage() {
       <About />
       <Directions />
       <Locations />
-      <UpcomingTrainings />
       <Certificate />
       <ClubLoyalty />
       <Trainers />

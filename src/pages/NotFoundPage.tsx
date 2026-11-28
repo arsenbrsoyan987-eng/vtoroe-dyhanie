@@ -19,11 +19,11 @@ export default function NotFoundPage() {
               </h1>
               <p className="mt-5 max-w-lg text-base leading-relaxed text-graphite">
                 Возможно, страница переехала или была удалена. Начните с главной
-                или посмотрите расписание — там всегда есть ближайшие тренировки.
+                или посмотрите направления — там всё, чем живёт школа.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Button to="/" variant="primary">На главную</Button>
-                <Button to="/schedule" variant="outline">Расписание</Button>
+                <Button to="/directions" variant="outline">Направления</Button>
               </div>
             </div>
 

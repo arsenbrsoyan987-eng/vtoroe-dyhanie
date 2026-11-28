@@ -74,14 +74,6 @@ export default function Hero() {
             {heroButton}
           </Button>
           <Button
-            to="/schedule"
-            variant="outline"
-            size="lg"
-            className="rounded-full border-white/40 text-white hover:bg-white hover:text-ink"
-          >
-            Расписание тренировок
-          </Button>
-          <Button
             to="/directions"
             variant="secondary"
             size="lg"

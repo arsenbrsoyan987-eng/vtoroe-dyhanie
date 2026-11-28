@@ -197,7 +197,6 @@ export default function SchedulePage() {
                     const left = leftSpots(t);
                     const done = isPastDate(t.date);
                     const individual = t.format === 'individual';
-                    const price = individual ? t.priceIndividual : t.priceGroup;
 
                     return (
                       <article
@@ -264,9 +263,6 @@ export default function SchedulePage() {
                         </div>
 
                         <div className="flex shrink-0 flex-col items-start gap-3 sm:items-end">
-                          {price && (
-                            <span className="display text-xl text-ink">{price} ₽</span>
-                          )}
                           <Button
                             to={`/schedule/${t.id}`}
                             variant={done ? 'outline' : 'primary'}

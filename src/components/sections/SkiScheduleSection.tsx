@@ -28,10 +28,16 @@ const FORMAT_ORDER: SkiGroupKind[] = ['school', 'group', 'mini'];
 
 const DAY_ORDER = ['Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота', 'Воскресенье'];
 
+/**
+ * Показывать ли расписание сезона на витрине. Сейчас скрыто по решению клуба:
+ * данные и разметка остаются в проекте, чтобы включить блок одной правкой.
+ */
+const SHOW_SKI_SCHEDULE = false;
+
 export default function SkiScheduleSection() {
   return (
     <>
-      <SkiSchedule />
+      {SHOW_SKI_SCHEDULE && <SkiSchedule />}
       <SkiMethod />
     </>
   );

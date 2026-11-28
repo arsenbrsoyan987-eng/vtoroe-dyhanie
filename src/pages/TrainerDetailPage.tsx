@@ -96,7 +96,7 @@ export default function TrainerDetailPage() {
             )}
 
             <div className="mt-7 flex flex-wrap gap-3">
-              <Button to="/schedule" variant="primary" size="sm">
+              <Button to="/directions" variant="primary" size="sm">
                 Записаться на тренировку
               </Button>
               {phone && (

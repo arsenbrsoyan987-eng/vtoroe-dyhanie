@@ -82,7 +82,7 @@ export default function NewsDetailPage() {
                 <ArrowLeft className="h-3.5 w-3.5" />
                 Все новости
               </Link>
-              <Button to="/schedule" variant="primary" size="sm">
+              <Button to="/directions" variant="primary" size="sm">
                 Записаться на тренировку
               </Button>
             </div>

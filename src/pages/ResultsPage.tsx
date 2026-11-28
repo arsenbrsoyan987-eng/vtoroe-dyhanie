@@ -50,8 +50,8 @@ export default function ResultsPage() {
                 Хотите попасть в список? Приходите на тренировку — подготовим
                 к первому старту.
               </p>
-              <Button to="/schedule" variant="primary" size="sm" className="mt-6">
-                Посмотреть расписание
+              <Button to="/directions" variant="primary" size="sm" className="mt-6">
+                Посмотреть направления
               </Button>
             </div>
           ) : (

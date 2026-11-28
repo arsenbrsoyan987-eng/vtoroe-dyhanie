@@ -1,12 +1,11 @@
 import { lazy, Suspense } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Navigate, Routes, Route } from 'react-router-dom';
 import Layout from './components/layout/Layout';
 import Seo from './components/Seo';
 import ProtectedRoute from './components/ProtectedRoute';
 import HomePage from './pages/HomePage';
 import DirectionsPage from './pages/DirectionsPage';
 import DirectionDetailPage from './pages/DirectionDetailPage';
-import SchedulePage from './pages/SchedulePage';
 import TrainingDetailPage from './pages/TrainingDetailPage';
 import TrainersPage from './pages/TrainersPage';
 import TrainerDetailPage from './pages/TrainerDetailPage';
@@ -90,7 +89,8 @@ export default function App() {
               <Route index element={<HomePage />} />
               <Route path="directions" element={<DirectionsPage />} />
               <Route path="directions/:id" element={<DirectionDetailPage />} />
-              <Route path="schedule" element={<SchedulePage />} />
+              {/* Список расписания скрыт с витрины: старые ссылки ведут на направления */}
+              <Route path="schedule" element={<Navigate to="/directions" replace />} />
               <Route path="schedule/:id" element={<TrainingDetailPage />} />
               <Route path="trainers" element={<TrainersPage />} />
               <Route path="trainers/:id" element={<TrainerDetailPage />} />

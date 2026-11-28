@@ -58,22 +58,6 @@ export default function Directions() {
             </Link>
           ))}
 
-          {/* Плитка-призыв замыкает сетку, если направлений не кратно четырём */}
-          <Link
-            to="/schedule"
-            className="group relative flex aspect-[3/4] flex-col justify-between overflow-hidden rounded-2xl bg-navy p-5 text-paper transition-colors hover:bg-navy-soft"
-          >
-            <span className="eyebrow text-brand">Расписание</span>
-            <div>
-              <h3 className="display text-xl">Ближайшие тренировки</h3>
-              <p className="mt-1.5 text-[0.7rem] uppercase tracking-[0.12em] text-white/55">
-                Свободные места на этой неделе
-              </p>
-              <span className="mt-4 inline-flex h-9 w-9 items-center justify-center rounded-full bg-brand text-white transition-transform group-hover:translate-x-1">
-                <ArrowRight className="h-4 w-4" />
-              </span>
-            </div>
-          </Link>
         </div>
       </div>
     </section>

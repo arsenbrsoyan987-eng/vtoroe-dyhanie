@@ -52,7 +52,6 @@ export default function UpcomingTrainings() {
           {upcoming.map((t) => {
             const left = freeSpots(t, registrations, trainers);
             const individual = t.format === 'individual';
-            const price = individual ? t.priceIndividual : t.priceGroup;
             const [year, , day] = t.date.split('-');
             const monthShort = new Date(`${t.date}T12:00:00`).toLocaleDateString('ru-RU', {
               month: 'short',
@@ -106,7 +105,6 @@ export default function UpcomingTrainings() {
                           ? 'Есть свободные тренеры'
                           : `${left} свобод. мест`
                         : 'Мест нет — лист ожидания'}
-                      {price && <span className="ml-auto font-bold text-ink">{price} ₽</span>}
                     </p>
                   </div>
 

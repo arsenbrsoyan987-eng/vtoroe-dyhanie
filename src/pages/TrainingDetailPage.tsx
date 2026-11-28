@@ -76,7 +76,7 @@ export default function TrainingDetailPage() {
         <p className="mb-8 text-sm text-graphite">
           Возможно, её отменили или удалили из расписания.
         </p>
-        <Button to="/schedule" variant="outline" size="sm">
+        <Button to="/directions" variant="outline" size="sm">
           Вернуться в расписание
         </Button>
       </div>
@@ -102,9 +102,6 @@ export default function TrainingDetailPage() {
           r.status !== 'cancelled'
       )
     : undefined;
-
-  /** Тариф подставлен по формату: у тренировки заполнено только нужное поле */
-  const price = isIndividual ? training.priceIndividual : training.priceGroup;
 
   /** Already-запись на индивидуальное занятие: показываем выбор спортсмена */
   const pickedTrainerName = trainers.find((t) => t.id === myReg?.selectedTrainerId)?.name;
@@ -169,7 +166,7 @@ export default function TrainingDetailPage() {
   return (
     <>
       <Breadcrumbs
-        items={[{ label: 'Расписание', to: '/schedule' }, { label: training.name }]}
+        items={[{ label: 'Направления', to: '/directions' }, { label: training.name }]}
       />
 
       <section className="bg-ink pb-14 pt-6 text-paper lg:pb-20">
@@ -201,11 +198,6 @@ export default function TrainingDetailPage() {
           )}
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            {price && (
-              <span className="display text-3xl text-white">
-                {price} <span className="text-lg text-white/60">₽</span>
-              </span>
-            )}
             <span
               className={`text-[0.72rem] font-bold uppercase tracking-[0.12em] ${
                 past ? 'text-white/50' : left > 0 ? 'text-emerald-400' : 'text-brand'
@@ -341,10 +333,10 @@ export default function TrainingDetailPage() {
                 <div>
                   <h2 className="display text-lg text-ink">Тренировка прошла</h2>
                   <p className="mt-2 text-sm leading-relaxed text-graphite">
-                    Посмотрите актуальное расписание — там есть ближайшие занятия.
+                    Посмотрите направления школы — там есть ближайшие занятия.
                   </p>
-                  <Button to="/schedule" variant="primary" size="sm" className="mt-4 w-full">
-                    В расписание
+                  <Button to="/directions" variant="primary" size="sm" className="mt-4 w-full">
+                    К направлениям
                   </Button>
                 </div>
               ) : isIndividual && currentUser ? (
@@ -430,11 +422,11 @@ export default function TrainingDetailPage() {
             </div>
 
             <Link
-              to="/schedule"
+              to="/directions"
               className="mt-4 inline-flex items-center gap-2 px-2 text-[0.72rem] font-bold uppercase tracking-[0.12em] text-graphite transition-colors hover:text-brand"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              Всё расписание
+              Все направления
             </Link>
           </aside>
         </div>
@@ -448,10 +440,10 @@ export default function TrainingDetailPage() {
               Ещё {training.directionName.toLowerCase()}
             </h2>
             <Link
-              to="/schedule"
+              to="/directions"
               className="group inline-flex items-center gap-2 text-[0.72rem] font-bold uppercase tracking-[0.12em] text-ink hover:text-brand"
             >
-              Все тренировки
+              Все направления
               <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>

@@ -149,7 +149,6 @@ function routesFromPublished() {
     }
   };
   add('trainers', data.trainers);
-  add('schedule', data.trainings);
   add('events', data.events);
   add('news', data.news);
   add('camps', data.camps);
