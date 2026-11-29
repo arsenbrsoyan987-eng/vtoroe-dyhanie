@@ -77,7 +77,7 @@ export default function QuickBookingModal({
       >
         <div className="mb-4 flex items-start justify-between gap-4">
           <h2 className="display text-xl text-ink">
-            {sent ? 'Заявка отправлена' : trainingName ? `Запись: ${trainingName}` : 'Записаться на тренировку'}
+            {sent ? 'Заявка отправлена' : trainingName ? `Запись: ${trainingName}` : 'Оставить заявку на тренировку'}
           </h2>
           <button
             type="button"

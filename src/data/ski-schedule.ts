@@ -24,7 +24,7 @@ export interface SkiSlot {
   free: string;
   /** soon — группа стартует с первым снегом, открыта предзапись */
   status: 'open' | 'soon';
-  /** Кнопка строки: Записаться / Забронировать / Предзапись */
+  /** Кнопка строки: Оставить заявку / Забронировать / Предзапись */
   cta: string;
 }
 
@@ -80,7 +80,7 @@ export const SKI_SCHEDULE: SkiPlace[] = [
         priceNote: MINI_PRICE_NOTE,
         free: 'Свободно 4 из 4',
         status: 'open',
-        cta: 'Записаться',
+        cta: 'Оставить заявку',
       },
       {
         id: 'mesh-wed-mini',
@@ -93,7 +93,7 @@ export const SKI_SCHEDULE: SkiPlace[] = [
         priceNote: MINI_PRICE_NOTE,
         free: 'Свободно 4 из 4',
         status: 'open',
-        cta: 'Записаться',
+        cta: 'Оставить заявку',
       },
       {
         id: 'mesh-thu-mini',
@@ -106,7 +106,7 @@ export const SKI_SCHEDULE: SkiPlace[] = [
         priceNote: MINI_PRICE_NOTE,
         free: 'Свободно 4 из 4',
         status: 'open',
-        cta: 'Записаться',
+        cta: 'Оставить заявку',
       },
       {
         id: 'mesh-fri-mini',
@@ -119,7 +119,7 @@ export const SKI_SCHEDULE: SkiPlace[] = [
         priceNote: MINI_PRICE_NOTE,
         free: 'Свободно 4 из 4',
         status: 'open',
-        cta: 'Записаться',
+        cta: 'Оставить заявку',
       },
       {
         id: 'mesh-sat-school-1',
@@ -145,7 +145,7 @@ export const SKI_SCHEDULE: SkiPlace[] = [
         priceNote: '1 тренировка',
         free: 'Свободно 10 из 10',
         status: 'open',
-        cta: 'Записаться',
+        cta: 'Оставить заявку',
       },
       {
         id: 'mesh-sat-school-2',
@@ -184,7 +184,7 @@ export const SKI_SCHEDULE: SkiPlace[] = [
         priceNote: '1 тренировка',
         free: 'Свободно 10 из 10',
         status: 'open',
-        cta: 'Записаться',
+        cta: 'Оставить заявку',
       },
       {
         id: 'mesh-sun-school-2',
@@ -221,7 +221,7 @@ export const SKI_SCHEDULE: SkiPlace[] = [
         priceNote: MINI_PRICE_NOTE,
         free: 'Свободно 4 из 4',
         status: 'open',
-        cta: 'Записаться',
+        cta: 'Оставить заявку',
       },
       {
         id: 'odin-tue-school',
@@ -247,7 +247,7 @@ export const SKI_SCHEDULE: SkiPlace[] = [
         priceNote: MINI_PRICE_NOTE,
         free: 'Свободно 4 из 4',
         status: 'open',
-        cta: 'Записаться',
+        cta: 'Оставить заявку',
       },
       {
         id: 'odin-thu-mini',
@@ -260,7 +260,7 @@ export const SKI_SCHEDULE: SkiPlace[] = [
         priceNote: MINI_PRICE_NOTE,
         free: 'Свободно 4 из 4',
         status: 'open',
-        cta: 'Записаться',
+        cta: 'Оставить заявку',
       },
       {
         id: 'odin-thu-school',
@@ -286,7 +286,7 @@ export const SKI_SCHEDULE: SkiPlace[] = [
         priceNote: MINI_PRICE_NOTE,
         free: 'Свободно 4 из 4',
         status: 'open',
-        cta: 'Записаться',
+        cta: 'Оставить заявку',
       },
     ],
   },

@@ -99,7 +99,7 @@ function getDefaultValue(key: SettingKey): string {
   if (key === 'siteDescription') return FALLBACK_DESCRIPTION;
   if (key === 'heroTitle') return 'Второе дыхание — больше, чем спорт';
   if (key === 'heroSubtitle') return 'Бегаем, крутим педали, исследуем новые маршруты и становимся сильнее вместе';
-  if (key === 'heroButton') return 'Присоединиться к школе';
+  if (key === 'heroButton') return 'Выбрать направление';
   if (key === 'heroBackground') return '/images/hero.svg';
   if (key === 'aboutTitle') return 'Движение — это жизнь';
   if (key === 'aboutSubtitle') return 'О школе';
@@ -107,9 +107,9 @@ function getDefaultValue(key: SettingKey): string {
   if (key === 'aboutText2') return ABOUT_TEXT_2;
   if (key === 'aboutText3') return ABOUT_TEXT_3;
   if (key === 'aboutImage') return '/images/about.svg';
-  if (key === 'ctaTitle') return 'Стань частью нашей школы';
-  if (key === 'ctaSubtitle') return 'Присоединяйся к тренировкам, находи новых друзей и достигай целей вместе с нами. Первое занятие — по цене чашки кофе.';
-  if (key === 'ctaButton') return 'Присоединиться';
+  if (key === 'ctaTitle') return 'Как записаться на тренировку';
+  if (key === 'ctaSubtitle') return 'Если вы хотите записаться на индивидуальную или групповую тренировку, вы можете выбрать тренера на сайте и записаться к нему лично либо оставить заявку у администратора.';
+  if (key === 'ctaButton') return 'Выбрать тренера';
   if (key === 'ctaBackground') return '/images/cta.svg';
   if (key === 'ownerName') return CLUB.owner.name;
   if (key === 'ownerRole') return CLUB.owner.role;

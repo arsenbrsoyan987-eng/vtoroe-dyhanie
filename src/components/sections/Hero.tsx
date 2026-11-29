@@ -22,7 +22,6 @@ export default function Hero() {
   const heroTitle = useSetting('heroTitle');
   const heroSubtitle = useSetting('heroSubtitle');
   const heroBackground = useSetting('heroBackground');
-  const heroButton = useSetting('heroButton');
   const city = useSetting('city');
   const directions = useDirections();
   const trainers = useTrainers();
@@ -69,18 +68,19 @@ export default function Hero() {
           {heroSubtitle}
         </p>
 
-        <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <Button to="/register" variant="primary" size="lg" className="rounded-full">
-            {heroButton}
-          </Button>
+        <div className="mt-9 flex flex-col gap-5 sm:flex-row sm:items-center">
           <Button
-            to="/directions"
-            variant="secondary"
+            to="/trainers"
+            variant="primary"
             size="lg"
-            className="rounded-full bg-white/10 text-white backdrop-blur-sm hover:bg-white/20"
+            className="rounded-full"
           >
-            Наши направления
+            Выбрать тренера
           </Button>
+          <p className="max-w-md text-sm leading-relaxed text-white/60">
+            Если вы хотите записаться на индивидуальную или групповую тренировку, вы можете выбрать
+            тренера на сайте и записаться к нему лично либо оставить заявку у администратора.
+          </p>
         </div>
 
         {/* Цифры — нижняя полоса hero, как в афише */}

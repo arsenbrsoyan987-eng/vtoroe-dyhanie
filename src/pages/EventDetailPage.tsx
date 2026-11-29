@@ -194,7 +194,7 @@ export default function EventDetailPage() {
                     source={`event:${event.id}`}
                     title="Заявка на участие"
                     subtitle="Перезвоним и расскажем, как подготовиться."
-                    cta="Записаться"
+                    cta="Оставить заявку"
                     message={`Мероприятие: ${event.name}`}
                   />
                 </div>

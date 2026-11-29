@@ -391,7 +391,7 @@ export default function TrainingDetailPage() {
                     </p>
                   )}
                   <Button onClick={handleRegister} variant="primary" size="sm" className="mt-4 w-full">
-                    Записаться
+                    Оставить заявку
                   </Button>
                   <p className="mt-3 text-center text-[0.7rem] leading-relaxed text-graphite">
                     Запись подтвердит выбранный тренер
@@ -400,7 +400,7 @@ export default function TrainingDetailPage() {
               ) : (
                 <div>
                   <h2 className="display text-lg text-ink">
-                    {left > 0 ? 'Записаться' : 'Лист ожидания'}
+                    {left > 0 ? 'Оставить заявку' : 'Лист ожидания'}
                   </h2>
                   <p className="mt-2 text-sm leading-relaxed text-graphite">
                     {currentUser
@@ -410,9 +410,9 @@ export default function TrainingDetailPage() {
                   <Button onClick={handleRegister} variant="primary" size="sm" className="mt-4 w-full">
                     {currentUser
                       ? left > 0
-                        ? 'Записаться'
+                        ? 'Оставить заявку'
                         : 'В лист ожидания'
-                      : 'Записаться без регистрации'}
+                      : 'Оставить заявку без регистрации'}
                   </Button>
                   <p className="mt-3 text-center text-[0.7rem] text-graphite">
                     Первое занятие — по цене чашки кофе

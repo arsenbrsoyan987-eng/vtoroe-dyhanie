@@ -56,6 +56,10 @@ export default function Certificate() {
               <Button to="/register" variant="primary" size="lg">
                 Купить сертификат
               </Button>
+              <p className="max-w-md text-xs leading-relaxed text-graphite">
+                Если вы хотите записаться на индивидуальную или групповую тренировку, вы можете
+                выбрать тренера на сайте и записаться к нему лично либо оставить заявку у администратора.
+              </p>
             </div>
           </div>
 

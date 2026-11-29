@@ -183,7 +183,7 @@ export default function DirectionDetailPage() {
               href="#lead"
               className="inline-flex items-center justify-center gap-2 rounded-full border border-white/35 px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-white hover:text-ink"
             >
-              Записаться на пробное
+              Оставить заявку
             </a>
           </div>
 
@@ -564,8 +564,8 @@ export default function DirectionDetailPage() {
           <div className="rounded-2xl bg-white p-6 sm:p-8">
             <LeadForm
               source={`direction-${direction.id}`}
-              title="Записаться на занятие по цене чашки кофе"
-              subtitle="Имя и телефон — этого достаточно. Тренер свяжется и подберёт время."
+              title="Оставить заявку"
+              subtitle="Если вы хотите записаться на индивидуальную или групповую тренировку, вы можете выбрать тренера на сайте и записаться к нему лично либо оставить заявку у администратора."
               cta="Отправить заявку"
             />
           </div>

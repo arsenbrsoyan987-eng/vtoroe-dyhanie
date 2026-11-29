@@ -113,7 +113,7 @@ export default function UpcomingTrainings() {
                     className="group mt-4 inline-flex items-center gap-2 text-[0.72rem] font-bold uppercase tracking-[0.12em] text-ink hover:text-brand"
                   >
                     <CalendarDays className="h-3.5 w-3.5 text-brand" />
-                    {individual ? 'Выбрать тренера' : left > 0 ? 'Записаться' : 'В лист ожидания'}
+                    {individual ? 'Выбрать тренера' : left > 0 ? 'Оставить заявку' : 'В лист ожидания'}
                     <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                   </Link>
                 </div>

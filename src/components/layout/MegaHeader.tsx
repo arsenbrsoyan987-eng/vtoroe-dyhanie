@@ -218,8 +218,8 @@ export default function MegaHeader() {
             </Button>
           )}
 
-          <Button to="/register" variant="primary" size="sm" className="rounded-full">
-            Записаться
+          <Button to="/trainers" variant="primary" size="sm" className="rounded-full">
+            Выбрать тренера
           </Button>
 
           <button
@@ -289,9 +289,13 @@ export default function MegaHeader() {
           ))}
 
           <div className="pt-4">
-            <Button to="/register" variant="primary" size="lg" className="w-full rounded-full">
-              Записаться
+            <Button to="/trainers" variant="primary" size="lg" className="w-full rounded-full">
+              Выбрать тренера
             </Button>
+            <p className="mt-3 text-[0.72rem] leading-relaxed text-graphite">
+              Если вы хотите записаться на индивидуальную или групповую тренировку, вы можете выбрать
+              тренера на сайте и записаться к нему лично либо оставить заявку у администратора.
+            </p>
           </div>
         </nav>
       </div>

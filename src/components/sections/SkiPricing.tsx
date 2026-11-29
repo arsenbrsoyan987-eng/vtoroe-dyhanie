@@ -133,7 +133,7 @@ export default function SkiPricing() {
               href="#lead"
               className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-brand px-6 py-3 text-xs font-bold uppercase tracking-wide text-white transition-colors hover:bg-brand-dark"
             >
-              Записаться в группу
+              Оставить заявку в группу
               <ArrowRight className="h-4 w-4" />
             </a>
           </div>

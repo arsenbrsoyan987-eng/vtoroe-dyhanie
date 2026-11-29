@@ -37,21 +37,15 @@ export default function CTA() {
         <h2 className="display text-3xl leading-tight text-paper sm:text-4xl md:text-5xl">
           {title}
         </h2>
-        <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg">
+        <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/70 sm:text-lg">
           {subtitle}
         </p>
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+        <div className="mt-8">
           <a
-            href="/register"
-            className="rounded-full bg-brand px-8 py-4 text-sm font-semibold uppercase tracking-wide text-white transition-all hover:bg-brand-dark active:scale-95"
+            href="/trainers"
+            className="inline-flex rounded-full border border-white/30 px-8 py-4 text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:bg-white hover:text-ink"
           >
             {button}
-          </a>
-          <a
-            href="/directions"
-            className="rounded-full border border-white/30 px-8 py-4 text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:bg-white hover:text-ink"
-          >
-            Попробовать тренировку
           </a>
         </div>
       </div>

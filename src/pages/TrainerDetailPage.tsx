@@ -96,9 +96,13 @@ export default function TrainerDetailPage() {
             )}
 
             <div className="mt-7 flex flex-wrap gap-3">
-              <Button to="/directions" variant="primary" size="sm">
-                Записаться на тренировку
+              <Button to="/register" variant="primary" size="sm">
+                Оставить заявку
               </Button>
+              <p className="mt-2 max-w-md text-xs leading-relaxed text-white/60">
+                Если вы хотите записаться на индивидуальную или групповую тренировку, вы можете
+                выбрать тренера на сайте и записаться к нему лично либо оставить заявку у администратора.
+              </p>
               {phone && (
                 <a
                   href={`tel:${phone.replace(/[^\d+]/g, '')}`}

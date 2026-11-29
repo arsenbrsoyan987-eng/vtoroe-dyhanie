@@ -185,11 +185,15 @@ export default function AboutPage() {
             Первое занятие — по цене чашки кофе: посмотрите, как устроена школа изнутри,
             и познакомьтесь с тренером.
           </p>
+          <p className="mx-auto mt-2 max-w-xl text-sm text-graphite/70">
+            Если вы хотите записаться на индивидуальную или групповую тренировку, вы можете
+            выбрать тренера на сайте и записаться к нему лично либо оставить заявку у администратора.
+          </p>
           <Link
             to="/register"
-            className="mt-7 inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-bold uppercase tracking-wide text-white transition-all hover:bg-brand-dark active:scale-95"
+            className="mt-5 inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-bold uppercase tracking-wide text-white transition-all hover:bg-brand-dark active:scale-95"
           >
-            Записаться
+            Оставить заявку
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

@@ -268,7 +268,7 @@ export default function SchedulePage() {
                             variant={done ? 'outline' : 'primary'}
                             size="sm"
                           >
-                            {done ? 'Подробнее' : individual ? 'Выбрать тренера' : 'Записаться'}
+                            {done ? 'Подробнее' : individual ? 'Выбрать тренера' : 'Оставить заявку'}
                           </Button>
                         </div>
                       </article>

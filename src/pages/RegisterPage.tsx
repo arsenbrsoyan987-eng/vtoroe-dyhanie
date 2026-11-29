@@ -77,11 +77,15 @@ export default function RegisterPage() {
                 Первый шаг
               </span>
               <h1 className="display text-[2.25rem] text-ink sm:text-4xl">
-                Записаться в школу
+                Оставить заявку
               </h1>
               <p className="mt-4 text-base leading-relaxed text-graphite">
                 Аккаунт нужен, чтобы записываться на занятия, видеть историю
                 и копить баллы клуба. Заявку можно оставить и без регистрации.
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-graphite/70">
+                Если вы хотите записаться на индивидуальную или групповую тренировку, вы можете
+                выбрать тренера на сайте и записаться к нему лично либо оставить заявку у администратора.
               </p>
 
               <ul className="mt-7 space-y-3">
