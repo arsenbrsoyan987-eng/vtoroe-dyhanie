@@ -7,8 +7,6 @@ import {
   
   ChevronDown,
   CircleAlert,
-  Clock,
-  MapPin,
   Snowflake,
   Target,
 } from 'lucide-react';
@@ -28,18 +26,16 @@ import {
   DIRECTION_SLOGAN,
   EQUIPMENT_NOTE,
   EQUIPMENT_NOTE_DEFAULT,
-  FORMAT_LABEL,
   LESSON_STEPS,
   LEVEL_BLOCKS,
   WHY_US,
   WHY_US_BY_DIRECTION,
   directionHeroTitle,
-  formatOf,
 } from '../data/site';
 import { CLUB_WELCOME_POINTS } from '../data/site';
 import { isFilled, realValue } from '../lib/placeholder';
 import { plural } from '../lib/plural';
-import { formatDate, isPastDate } from '../lib/date';
+import { isPastDate } from '../lib/date';
 
 /** Иконки шагов занятия: тексты живут в site.ts, порядок один для всех направлений */
 const LESSON_ICONS = [Target, Activity, Snowflake, BadgeCheck];
@@ -59,15 +55,12 @@ export default function DirectionDetailPage() {
 
   const [seoOpen, setSeoOpen] = useState(false);
 
-  const items = useMemo(() => {
-    if (!direction) return [];
-    return trainings
-      .filter((t) => t.directionId === direction.id && !isPastDate(t.date))
-      .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))
-      .map((t) => ({ training: t, format: formatOf(t.level, t.name) }));
+  // Счётчик в hero считается по активным занятиям направления; сами карточки
+  // занятий на витрине не показываются.
+  const upcomingCount = useMemo(() => {
+    if (!direction) return 0;
+    return trainings.filter((t) => t.directionId === direction.id && !isPastDate(t.date)).length;
   }, [trainings, direction]);
-
-  const visible = items;
 
   if (!direction) {
     return (
@@ -112,8 +105,8 @@ export default function DirectionDetailPage() {
   // счётиков показываем то, что верно всегда.
   const heroStats = [
     {
-      value: items.length > 0 ? String(items.length) : '2 волны',
-      label: items.length > 0 ? plural(items.length, 'программа', 'программы', 'программ') + ' в наборе' : 'набора в сезон',
+      value: upcomingCount > 0 ? String(upcomingCount) : '2 волны',
+      label: upcomingCount > 0 ? plural(upcomingCount, 'программа', 'программы', 'программ') + ' в наборе' : 'набора в сезон',
     },
     {
       value: String(dirTrainers.length),
@@ -162,7 +155,7 @@ export default function DirectionDetailPage() {
               href="#formats"
               className="inline-flex items-center justify-center gap-2 rounded-full bg-brand px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-white transition-all hover:bg-brand-dark active:scale-95"
             >
-              Выбрать формат
+              Школа и команда
             </a>
             <a
               href="#lead"
@@ -196,41 +189,6 @@ export default function DirectionDetailPage() {
             поддерживаем на пути к результату. В команде — опытные тренеры, которые помогают
             расти безопасно и с удовольствием.
           </p>
-
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-              {visible.slice(0, 8).map(({ training: t, format: f }) => (
-                <li key={t.id} className="card-lift card-lift-hover p-5">
-                  <div className="mb-3 flex flex-wrap items-center gap-2">
-                    <span className="rounded-full bg-brand/10 px-3 py-1 text-[0.62rem] font-bold uppercase tracking-[0.1em] text-brand">
-                      {FORMAT_LABEL[f]}
-                    </span>
-                    <span className="text-[0.7rem] text-graphite">{t.level}</span>
-                  </div>
-                  <h3 className="text-base font-bold leading-snug text-ink">
-                    <Link to={`/schedule/${t.id}`} className="hover:text-brand">
-                      {t.name}
-                    </Link>
-                  </h3>
-                  <div className="mt-3 space-y-1.5 text-[0.8rem] text-graphite">
-                    <p className="flex items-center gap-2">
-                      <Clock className="h-3.5 w-3.5 shrink-0 text-brand" />
-                      {formatDate(t.date, false)} · {t.time} · {t.duration}
-                    </p>
-                    <p className="flex items-center gap-2">
-                      <MapPin className="h-3.5 w-3.5 shrink-0 text-brand" />
-                      {realValue(t.location) || 'Точка сбора — в анонсе'}
-                    </p>
-                  </div>
-                  <Link
-                    to={`/schedule/${t.id}`}
-                    className="group mt-4 inline-flex items-center gap-2 text-[0.72rem] font-bold uppercase tracking-[0.12em] text-ink hover:text-brand"
-                  >
-                    Подробнее
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
         </div>
       </section>
 
