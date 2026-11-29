@@ -4,7 +4,7 @@ import {
   Activity,
   ArrowRight,
   BadgeCheck,
-  CalendarX,
+  
   ChevronDown,
   CircleAlert,
   Clock,
@@ -35,15 +35,11 @@ import {
   WHY_US_BY_DIRECTION,
   directionHeroTitle,
   formatOf,
-  type FormatKey,
 } from '../data/site';
 import { CLUB_WELCOME_POINTS } from '../data/site';
 import { isFilled, realValue } from '../lib/placeholder';
 import { plural } from '../lib/plural';
 import { formatDate, isPastDate } from '../lib/date';
-
-/** Формат, который показываем в чипах: порядок фиксирован для всех страниц */
-const FORMAT_ORDER: FormatKey[] = ['school', 'club', 'individual', 'camp'];
 
 /** Иконки шагов занятия: тексты живут в site.ts, порядок один для всех направлений */
 const LESSON_ICONS = [Target, Activity, Snowflake, BadgeCheck];
@@ -61,8 +57,6 @@ export default function DirectionDetailPage() {
 
   const direction = directions.find((d) => d.id === id);
 
-  /** Активный чип формата; null — показываем все занятия направления */
-  const [format, setFormat] = useState<FormatKey | null>(null);
   const [seoOpen, setSeoOpen] = useState(false);
 
   const items = useMemo(() => {
@@ -73,16 +67,7 @@ export default function DirectionDetailPage() {
       .map((t) => ({ training: t, format: formatOf(t.level, t.name) }));
   }, [trainings, direction]);
 
-  /** Сколько занятий каждого формата реально есть — чипы без данных скрываем */
-  const formatCounts = useMemo(() => {
-    const counts = new Map<FormatKey, number>();
-    for (const item of items) {
-      counts.set(item.format, (counts.get(item.format) ?? 0) + 1);
-    }
-    return counts;
-  }, [items]);
-
-  const visible = format ? items.filter((i) => i.format === format) : items;
+  const visible = items;
 
   if (!direction) {
     return (
@@ -201,57 +186,18 @@ export default function DirectionDetailPage() {
         </div>
       </section>
 
-      {/* ───────────── Форматы ───────────── */}
+      {/* ───────────── Школа и команда ───────────── */}
       <section id="formats" className="scroll-mt-24 bg-paper py-16 lg:py-24">
         <div className="container-x">
-          <span className="eyebrow mb-4">Форматы</span>
-          <h2 className="display max-w-2xl text-4xl text-ink sm:text-5xl">Выберите формат</h2>
+          <span className="eyebrow mb-4">Школа и команда</span>
+          <h2 className="display max-w-2xl text-4xl text-ink sm:text-5xl">Школа и команда «Второе дыхание»</h2>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-graphite">
-            Одно направление — несколько способов заниматься: школа с нуля, постоянная
-            группа, персональные занятия и выездные сборы.
+            Тренируемся в комфортном темпе, подбираем нагрузку под цель и уровень подготовки,
+            поддерживаем на пути к результату. В команде — опытные тренеры, которые помогают
+            расти безопасно и с удовольствием.
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-2.5">
-            <FilterChip
-              label="Все форматы"
-              active={format === null}
-              onClick={() => setFormat(null)}
-            />
-            {FORMAT_ORDER.filter((f) => (formatCounts.get(f) ?? 0) > 0).map((f) => (
-              <FilterChip
-                key={f}
-                label={`${FORMAT_LABEL[f]} (${formatCounts.get(f)})`}
-                active={format === f}
-                onClick={() => setFormat(format === f ? null : f)}
-              />
-            ))}
-          </div>
-
-          {visible.length === 0 ? (
-            /* Сейчас без набора — не пустота, а подписка на анонс */
-            <div className="mt-8 flex flex-col gap-6 rounded-2xl border border-dashed border-line bg-mist p-8 lg:flex-row lg:items-center lg:justify-between">
-              <div className="flex items-start gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-navy">
-                  <CalendarX className="h-6 w-6 text-white" />
-                </div>
-                <div>
-                  <h3 className="display text-xl text-ink">Сейчас без активного набора</h3>
-                  <p className="mt-2 max-w-lg text-sm leading-relaxed text-graphite">
-                    Группа по этому формату стартует волной — вместе с новой школой.
-                    Оставьте контакты, и тренер напишет вам в первый день набора.
-                  </p>
-                </div>
-              </div>
-              <a
-                href="#notify"
-                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-brand px-6 py-3.5 text-xs font-bold uppercase tracking-wide text-white hover:bg-brand-dark"
-              >
-                Сообщить о наборе
-                <ArrowRight className="h-4 w-4" />
-              </a>
-            </div>
-          ) : (
-            <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2">
               {visible.slice(0, 8).map(({ training: t, format: f }) => (
                 <li key={t.id} className="card-lift card-lift-hover p-5">
                   <div className="mb-3 flex flex-wrap items-center gap-2">
@@ -285,7 +231,6 @@ export default function DirectionDetailPage() {
                 </li>
               ))}
             </ul>
-          )}
         </div>
       </section>
 
@@ -548,15 +493,13 @@ export default function DirectionDetailPage() {
               Первое занятие — по цене чашки кофе и без абонемента.
             </p>
 
-            {/* Отдельная заявка «сообщить о наборе» — для тех, кому сейчас нечего выбрать */}
-            <div id="notify" className="mt-10 scroll-mt-24">
+            <div className="mt-10">
               <h3 className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-white/55">
-                <CalendarX className="h-4 w-4 text-brand" />
-                Сейчас нет подходящей группы?
+                Школа и команда «Второе дыхание»
               </h3>
               <p className="text-sm leading-relaxed text-white/60">
-                Поставьте себя в лист ожидания набора — напишем в тот день, когда
-                откроется запись на {direction.name.toLowerCase()}.
+                Тренеры школы «Второе дыхание» помогают подобрать формат занятий — от школы с нуля
+                до персональных тренировок — и ведут вас до результата.
               </p>
             </div>
           </div>
@@ -702,32 +645,6 @@ export default function DirectionDetailPage() {
         </section>
       )}
     </>
-  );
-}
-
-/** Чип фильтра формата */
-function FilterChip({
-  label,
-  active,
-  onClick,
-}: {
-  label: string;
-  active: boolean;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-pressed={active}
-      className={`rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-[0.1em] transition-colors ${
-        active
-          ? 'bg-brand text-white'
-          : 'border border-line bg-paper text-graphite hover:border-ink hover:text-ink'
-      }`}
-    >
-      {label}
-    </button>
   );
 }
 
