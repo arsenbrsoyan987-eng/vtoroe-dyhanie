@@ -167,3 +167,27 @@ export interface Testimonial {
   achievement: string;
   direction: string;
 }
+
+/** Позиция прайса: тариф, абонемент или план подготовки */
+export interface PricingItem {
+  id: string;
+  /** Ключ блока: group | personal | pair | plan — порядок задаёт sort_order */
+  category: string;
+  /** Заголовок блока, берётся из первой позиции блока */
+  categoryTitle: string;
+  /** Вводный текст блока; пустая строка — блок без пояснения */
+  categoryLead: string;
+  title: string;
+  /** Длительность или примечание к формату: «90 минут» */
+  duration: string;
+  /** Цена как текст: «1 800 ₽» — администратор пишет как хочет */
+  price: string;
+  /** Короткая подпись у цены: «45 дней», «за месяц» */
+  note: string;
+  points: string[];
+  /** Лента над карточкой: «Выгодно» */
+  badge: string;
+  /** Карточка выделена тёмным фоном */
+  highlight: boolean;
+  sortOrder: number;
+}

@@ -21,6 +21,7 @@ import {
   Settings,
   Shield,
   Sparkles,
+  Tag,
   Tent,
   TrendingUp,
   UserRound,
@@ -87,6 +88,7 @@ const ADMIN_NAV: NavGroup[] = [
     title: 'Контент сайта',
     items: [
       { to: '/cabinet/admin/directions', icon: TrendingUp, label: 'Направления' },
+      { to: '/cabinet/admin/pricing', icon: Tag, label: 'Стоимость' },
       { to: '/cabinet/admin/news', icon: Newspaper, label: 'Новости' },
       { to: '/cabinet/admin/events', icon: PartyPopper, label: 'Мероприятия' },
       { to: '/cabinet/admin/camps', icon: Tent, label: 'Кэмпы' },

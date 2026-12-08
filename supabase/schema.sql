@@ -398,6 +398,42 @@ drop policy if exists "section_cards: админ правит" on public.section
 create policy "section_cards: админ правит" on public.section_cards
   for all using (public.is_admin()) with check (public.is_admin());
 
+-- ---------- Прайс тренировок ----------
+-- Колонка называется category, а не group: GROUP — зарезервированное слово
+-- PostgreSQL, такую колонку пришлось бы всюду писать в кавычках.
+create table if not exists public.pricing_items (
+  id text primary key,
+  category text not null default '',
+  category_title text not null default '',
+  category_lead text not null default '',
+  title text not null default '',
+  duration text not null default '',
+  price text not null default '',
+  note text not null default '',
+  points text[] not null default '{}',
+  badge text not null default '',
+  highlight boolean not null default false,
+  sort_order int not null default 0,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create index if not exists pricing_items_sort_idx on public.pricing_items (sort_order);
+
+alter table public.pricing_items enable row level security;
+
+drop policy if exists "pricing_items: читают все" on public.pricing_items;
+create policy "pricing_items: читают все" on public.pricing_items
+  for select using (true);
+
+drop policy if exists "pricing_items: админ создаёт" on public.pricing_items;
+create policy "pricing_items: админ создаёт" on public.pricing_items
+  for insert with check (public.is_admin());
+
+drop policy if exists "pricing_items: админ правит" on public.pricing_items;
+create policy "pricing_items: админ правит" on public.pricing_items
+  for all using (public.is_admin()) with check (public.is_admin());
+
 -- ---------- Настройки сайта ----------
 -- Одна строка на ключ: тексты Hero/About/CTA, заголовок и описание для
 -- поисковиков, контакты. Хранилище «ключ → значение» проще, чем широкий
@@ -942,7 +978,7 @@ do $do$
 declare
   t text;
 begin
-  foreach t in array array['profiles', 'registrations', 'notifications', 'results', 'trainings', 'camps', 'training_photos', 'news', 'trainers', 'events', 'testimonials', 'sport_results', 'directions', 'site_settings', 'routes', 'pages', 'sections', 'section_cards', 'leads']
+  foreach t in array array['profiles', 'registrations', 'notifications', 'results', 'trainings', 'camps', 'training_photos', 'news', 'trainers', 'events', 'testimonials', 'sport_results', 'directions', 'site_settings', 'routes', 'pages', 'sections', 'section_cards', 'pricing_items', 'leads']
   loop
     begin
       execute format('alter publication supabase_realtime add table public.%I', t);

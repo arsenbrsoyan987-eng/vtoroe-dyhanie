@@ -59,6 +59,7 @@ const AdminAppearance = lazy(() => import('./pages/cabinet/AdminAppearance'));
 const AdminRoutes = lazy(() => import('./pages/cabinet/AdminRoutes'));
 const AdminPages = lazy(() => import('./pages/cabinet/AdminPages'));
 const AdminSections = lazy(() => import('./pages/cabinet/AdminSections'));
+const AdminPricing = lazy(() => import('./pages/cabinet/AdminPricing'));
 const AdminLeads = lazy(() => import('./pages/cabinet/AdminLeads'));
 const PageDetailPage = lazy(() => import('./pages/PageDetailPage'));
 const SectionPage = lazy(() => import('./pages/SectionPage'));
@@ -335,6 +336,14 @@ export default function App() {
                   element={
                     <ProtectedRoute roles={['admin']}>
                       <AdminSections />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="admin/pricing"
+                  element={
+                    <ProtectedRoute roles={['admin']}>
+                      <AdminPricing />
                     </ProtectedRoute>
                   }
                 />

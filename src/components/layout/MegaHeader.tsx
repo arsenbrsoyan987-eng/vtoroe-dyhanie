@@ -6,7 +6,6 @@ import { useSections } from '../../store/sectionsStore';
 import { telHref } from '../../data/club';
 import Button from '../ui/Button';
 import {
-  LayoutDashboard,
   Menu,
   Phone,
   X,
@@ -207,12 +206,9 @@ export default function MegaHeader() {
             </a>
           )}
 
-          {currentUser ? (
-            <Button to="/cabinet" variant="outline" size="sm" className="hidden md:inline-flex border-ink text-ink hover:bg-ink hover:text-white">
-              <LayoutDashboard className="mr-2 h-4 w-4" />
-              Кабинет
-            </Button>
-          ) : (
+          {/* Кнопку «Кабинет» убрали с витрины по решению школы: вход остался
+              по ссылке «Личный кабинет» в футере и по адресу /cabinet */}
+          {!currentUser && (
             <Button to="/login" variant="outline" size="sm" className="hidden md:inline-flex border-ink text-ink hover:bg-ink hover:text-white">
               Войти
             </Button>
