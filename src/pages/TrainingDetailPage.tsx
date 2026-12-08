@@ -414,9 +414,6 @@ export default function TrainingDetailPage() {
                         : 'В лист ожидания'
                       : 'Оставить заявку без регистрации'}
                   </Button>
-                  <p className="mt-3 text-center text-[0.7rem] text-graphite">
-                    Первое занятие — по цене чашки кофе
-                  </p>
                 </div>
               )}
             </div>

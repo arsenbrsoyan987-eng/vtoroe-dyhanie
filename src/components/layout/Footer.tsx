@@ -24,10 +24,10 @@ const PROGRAM_LINKS = [
   { to: '/directions/functional', label: 'Функциональная подготовка' },
 ];
 
-const CLUB_LINKS = [
+const SCHOOL_LINKS = [
   { to: '/directions', label: 'Все направления' },
   { to: '/zones', label: 'Локации' },
-  { to: '/camps', label: 'Кэмпы и сборы' },
+  { to: '/camps', label: 'Учебно-тренировочные сборы' },
   { to: '/events', label: 'Мероприятия и старты' },
   { to: '/routes', label: 'Маршруты' },
   { to: '/results', label: 'Результаты' },
@@ -44,7 +44,7 @@ const ABOUT_LINKS = [
 ];
 
 /**
- * Мега-футер из четырёх колонок: программы, клуб, о школе, контакты.
+ * Мега-футер из четырёх колонок: программы, школа, о школе, контакты.
  *
  * Структура повторяет афишную сетку витрины — посетитель находит нужный
  * раздел, не прокручивая страницу вверх к меню.
@@ -98,11 +98,11 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Клуб */}
+          {/* Школа */}
           <div>
-            <h3 className="display mb-5 text-sm text-white">Клуб</h3>
+            <h3 className="display mb-5 text-sm text-white">Школа</h3>
             <ul className="space-y-2.5">
-              {CLUB_LINKS.map((link) => (
+              {SCHOOL_LINKS.map((link) => (
                 <li key={link.to}>
                   <Link to={link.to} className="text-sm text-white/60 transition-colors hover:text-white">
                     {link.label}

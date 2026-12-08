@@ -4,6 +4,7 @@ import Breadcrumbs from '../components/ui/Breadcrumbs';
 import { usePublishedCamps } from '../store/campsStore';
 import { formatDate, isPastDate } from '../lib/date';
 import { countNoun } from '../lib/plural';
+import { EMPTY_SECTION } from '../data/site';
 
 /** «12–19 июня» или «12 июня», если сбор однодневный */
 function dateRange(start: string, end?: string) {
@@ -35,7 +36,7 @@ export default function CampsPage() {
 
   return (
     <>
-      <Breadcrumbs items={[{ label: 'Кэмпы' }]} />
+      <Breadcrumbs items={[{ label: 'Учебно-тренировочные сборы' }]} />
 
       <section className="bg-ink pb-14 pt-8 text-paper lg:pb-16">
         <div className="container-x">
@@ -46,7 +47,7 @@ export default function CampsPage() {
               : 'Выезды школы'}
           </span>
           <h1 className="display max-w-3xl text-[2.5rem] sm:text-6xl lg:text-7xl">
-            Тренировочные кэмпы
+            Учебно-тренировочные сборы
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/65 sm:text-lg">
             Несколько дней плотной работы вдали от города: бег, трейл и ОФП
@@ -59,11 +60,7 @@ export default function CampsPage() {
         <div className="container-x">
           {camps.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-line bg-mist px-6 py-16 text-center">
-              <p className="mx-auto max-w-lg text-sm leading-relaxed text-graphite">
-                Ближайшие сборы ещё не анонсированы. Как только даты и место
-                определятся, кэмп появится в этом разделе — анонс также выходит
-                в Telegram-канале школы.
-              </p>
+              <p className="mx-auto max-w-lg text-sm leading-relaxed text-graphite">{EMPTY_SECTION}</p>
             </div>
           ) : (
             <div className="space-y-14">

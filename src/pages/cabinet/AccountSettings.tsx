@@ -554,7 +554,7 @@ export default function AccountSettings() {
             >
               <CreditCard className="h-5 w-5 shrink-0 text-brand" />
               <span>
-                <span className="block text-sm font-semibold text-ink">Баллы клуба</span>
+                <span className="block text-sm font-semibold text-ink">Баллы школы</span>
                 <span className="block text-xs text-graphite">Баланс и история</span>
               </span>
             </Link>

@@ -26,12 +26,12 @@ export default function CampDetailPage() {
   if (!camp || !camp.published) {
     return (
       <div className="container-x py-24 text-center">
-        <h1 className="display mb-4 text-3xl text-ink">Кэмп не найден</h1>
+        <h1 className="display mb-4 text-3xl text-ink">Сбор не найден</h1>
         <p className="mb-8 text-sm text-graphite">
           Возможно, сбор отменён или даты ещё не объявлены.
         </p>
         <Button to="/camps" variant="outline" size="sm">
-          Все кэмпы
+          Все сборы
         </Button>
       </div>
     );
@@ -41,7 +41,7 @@ export default function CampDetailPage() {
 
   return (
     <>
-      <Breadcrumbs items={[{ label: 'Кэмпы', to: '/camps' }, { label: camp.name }]} />
+      <Breadcrumbs items={[{ label: 'Учебно-тренировочные сборы', to: '/camps' }, { label: camp.name }]} />
 
       <section className="relative overflow-hidden bg-ink">
         {camp.image && (
@@ -60,7 +60,7 @@ export default function CampDetailPage() {
           <div className="mb-5 flex flex-wrap items-center gap-2.5">
             <span className="eyebrow text-brand">
               <span className="h-[2px] w-8 bg-brand" />
-              Тренировочный кэмп
+              Учебно-тренировочный сбор
             </span>
             <span
               className={`rounded-full px-3 py-1 text-[0.62rem] font-bold uppercase tracking-[0.1em] ${
@@ -190,10 +190,10 @@ export default function CampDetailPage() {
                   <div className="mt-5 border-t border-line pt-5">
                     <LeadForm
                       source={`camp:${camp.id}`}
-                      title="Заявка на кэмп"
+                      title="Заявка на сбор"
                       subtitle="Перезвоним и расскажем детали."
                       cta="Забронировать место"
-                      message={`Кэмп: ${camp.name}`}
+                      message={`Сбор: ${camp.name}`}
                     />
                   </div>
                 </>
@@ -201,11 +201,11 @@ export default function CampDetailPage() {
                 <>
                   <h2 className="display text-lg text-ink">Набор закрыт</h2>
                   <p className="mt-2 text-sm leading-relaxed text-graphite">
-                    Следите за анонсами — новый сбор появится в разделе кэмпов
+                    Следите за анонсами — новый сбор появится в разделе сборов
                     и в Telegram-канале школы.
                   </p>
                   <Button to="/camps" variant="outline" size="sm" className="mt-4 w-full">
-                    Все кэмпы
+                    Все сборы
                   </Button>
                 </>
               )}
@@ -216,7 +216,7 @@ export default function CampDetailPage() {
               className="mt-4 inline-flex items-center gap-2 px-2 text-[0.72rem] font-bold uppercase tracking-[0.12em] text-graphite transition-colors hover:text-brand"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              Все кэмпы
+              Все сборы
             </Link>
           </aside>
         </div>

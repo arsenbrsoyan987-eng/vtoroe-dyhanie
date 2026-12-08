@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import { useRoutes } from '../store/routesStore';
 import { countNoun } from '../lib/plural';
+import { EMPTY_SECTION } from '../data/site';
 
 const typeLabels: Record<string, string> = {
   running: 'Бег',
@@ -72,9 +73,7 @@ export default function RoutesPage() {
 
           {filtered.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-line bg-mist px-6 py-16 text-center">
-              <p className="text-sm text-graphite">
-                Маршрутов этого типа пока нет — загляните в другие категории.
-              </p>
+                <p className="text-sm text-graphite">{EMPTY_SECTION}</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2">

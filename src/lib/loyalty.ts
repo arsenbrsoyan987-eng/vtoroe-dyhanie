@@ -3,7 +3,7 @@ import type { PersonalResult, TrainingRegistration } from '../store/database';
 import type { Training } from '../types';
 
 /**
- * Баллы клуба считаются на клиенте из журнала посещений: отдельной таблицы
+ * Баллы школы считаются на клиенте из журнала посещений: отдельной таблицы
  * начислений нет, поэтому баланс всегда сходится с историей тренировок.
  * Списания оформляет администратор при оплате — здесь они не вычитаются.
  */
@@ -31,7 +31,7 @@ export interface LoyaltySummary {
   /** Сгорит в ближайшие 30 дней */
   expiringSoon: number;
   entries: LoyaltyEntry[];
-  /** Текущий статус клуба */
+  /** Текущий статус школы */
   tier: (typeof CLUB_TIERS)[number];
   nextTier: (typeof CLUB_TIERS)[number] | null;
   /** Сколько тренировок осталось до следующего статуса */

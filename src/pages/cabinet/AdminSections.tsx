@@ -142,7 +142,7 @@ export default function AdminSections() {
                 value={form.title}
                 onChange={(e) => setForm({ ...form, title: e.target.value })}
                 className={fieldClass}
-                placeholder="Мероприятия клуба"
+                placeholder="Мероприятия школы"
               />
             </div>
             <div>

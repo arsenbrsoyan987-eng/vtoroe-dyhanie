@@ -98,7 +98,7 @@ function getDefaultValue(key: SettingKey): string {
   if (key === 'siteTitle') return FALLBACK_TITLE;
   if (key === 'siteDescription') return FALLBACK_DESCRIPTION;
   if (key === 'heroTitle') return 'Второе дыхание — больше, чем спорт';
-  if (key === 'heroSubtitle') return 'Бегаем, крутим педали, исследуем новые маршруты и становимся сильнее вместе';
+  if (key === 'heroSubtitle') return 'Скользим на лыжах, вкручиваем на вели, не боимся открытой воды, поднимаемся высоко в горы и становимся сильнее вместе';
   if (key === 'heroButton') return 'Выбрать направление';
   if (key === 'heroBackground') return '/images/hero.svg';
   if (key === 'aboutTitle') return 'Движение — это жизнь';

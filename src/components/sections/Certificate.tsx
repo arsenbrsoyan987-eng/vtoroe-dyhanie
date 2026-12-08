@@ -31,7 +31,7 @@ export default function Certificate() {
                   <Check className="h-3.5 w-3.5 text-brand" />
                 </div>
                 <span className="text-sm text-ink">
-                  Номиналы от <strong>5 000 ₽</strong> до <strong>30 000 ₽</strong> — на абонемент, кемп или мерч.
+                  Номиналы от <strong>5 000 ₽</strong> до <strong>30 000 ₽</strong> — на абонемент, сбор или мерч.
                 </span>
               </li>
               <li className="flex items-start gap-3">
@@ -89,7 +89,7 @@ export default function Certificate() {
                 </div>
                 <div className="flex items-center justify-center gap-1 text-xs text-graphite">
                   <Star className="h-3.5 w-3.5 text-brand fill-brand" />
-                  <span>Можно потратить на абонемент, кемп или мерч</span>
+                  <span>Можно потратить на абонемент, сбор или мерч</span>
                 </div>
               </div>
             </div>

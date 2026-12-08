@@ -5,6 +5,7 @@ import Breadcrumbs from '../components/ui/Breadcrumbs';
 import { useEvents } from '../store/eventsStore';
 import { isFilled, realValue } from '../lib/placeholder';
 import { countNoun } from '../lib/plural';
+import { EMPTY_SECTION } from '../data/site';
 
 const CATEGORIES = [
   { id: 'all', label: 'Все' },
@@ -67,7 +68,7 @@ export default function EventsPage() {
             Мероприятия и старты
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/65 sm:text-lg">
-            Гонки, походы, клубные встречи и выездные сборы. К каждому старту
+            Гонки, походы, встречи команды и выездные сборы. К каждому старту
             привязана программа подготовки — посмотрите, сколько недель осталось.
           </p>
 
@@ -92,10 +93,7 @@ export default function EventsPage() {
         <div className="container-x">
           {published.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-line bg-mist px-6 py-16 text-center">
-              <p className="mx-auto max-w-lg text-sm leading-relaxed text-graphite">
-                Календарь на сезон ещё формируется. Анонсы стартов, походов и
-                сборов публикуем в Telegram-канале школы — там же сбор заявок.
-              </p>
+              <p className="mx-auto max-w-lg text-sm leading-relaxed text-graphite">{EMPTY_SECTION}</p>
             </div>
           ) : (
             <>
@@ -233,14 +231,14 @@ export default function EventsPage() {
             <div>
               <h2 className="display text-xl text-ink">Хотите свой старт в афише?</h2>
               <p className="mt-1.5 text-sm text-graphite">
-                Клубные выезды и сборы собираем вместе — расскажите, куда хотите.
+                Выезды и сборы команды собираем вместе — расскажите, куда хотите.
               </p>
             </div>
             <Link
               to="/camps"
               className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-navy px-6 py-3 text-xs font-bold uppercase tracking-[0.1em] text-white hover:bg-navy-soft"
             >
-              Кемпы и сборы
+              Учебно-тренировочные сборы
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>

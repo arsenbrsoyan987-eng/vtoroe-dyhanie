@@ -3,6 +3,7 @@ import Button from '../components/ui/Button';
 import { useResults } from '../store/resultsStore';
 import { anyPlaceholder } from '../lib/placeholder';
 import { countNoun } from '../lib/plural';
+import { EMPTY_SECTION } from '../data/site';
 import { Trophy } from 'lucide-react';
 
 export default function ResultsPage() {
@@ -43,12 +44,7 @@ export default function ResultsPage() {
                 <Trophy className="h-6 w-6 text-brand" />
               </div>
               <p className="mx-auto max-w-md text-sm leading-relaxed text-graphite">
-                Протоколы соревнований публикуем после каждого старта. Результаты
-                участников появятся здесь, как только завершится ближайший забег.
-              </p>
-              <p className="mx-auto mt-4 max-w-sm text-xs text-graphite/80">
-                Хотите попасть в список? Приходите на тренировку — подготовим
-                к первому старту.
+                {EMPTY_SECTION}
               </p>
               <Button to="/directions" variant="primary" size="sm" className="mt-6">
                 Посмотреть направления

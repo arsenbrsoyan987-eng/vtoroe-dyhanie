@@ -33,7 +33,7 @@ const QUICK_LINKS = [
   { to: '/cabinet/admin/notifications', icon: Calendar, label: 'Рассылки' },
   { to: '/cabinet/admin/news', icon: Newspaper, label: 'Новости' },
   { to: '/cabinet/admin/events', icon: PartyPopper, label: 'Мероприятия' },
-  { to: '/cabinet/admin/camps', icon: Tent, label: 'Кэмпы' },
+  { to: '/cabinet/admin/camps', icon: Tent, label: 'Сборы' },
   { to: '/cabinet/photos', icon: Camera, label: 'Фото' },
   { to: '/cabinet/admin/results', icon: Trophy, label: 'Результаты' },
   { to: '/cabinet/admin/site-settings', icon: Calendar, label: 'Настройки сайта' },

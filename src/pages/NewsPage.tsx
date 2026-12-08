@@ -6,6 +6,7 @@ import { useNews } from '../store/newsStore';
 import { isFilled } from '../lib/placeholder';
 import { countNoun } from '../lib/plural';
 import { readingMinutes } from '../lib/text';
+import { EMPTY_SECTION } from '../data/site';
 
 export default function NewsPage() {
   const news = useNews();
@@ -53,10 +54,7 @@ export default function NewsPage() {
         <div className="container-x">
           {sorted.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-line bg-mist px-6 py-16 text-center">
-              <p className="mx-auto max-w-lg text-sm leading-relaxed text-graphite">
-                Отчёты о стартах, анонсы тренировок и истории участников
-                публикуем по мере появления. Самое свежее — в Telegram-канале школы.
-              </p>
+              <p className="mx-auto max-w-lg text-sm leading-relaxed text-graphite">{EMPTY_SECTION}</p>
             </div>
           ) : (
             <>

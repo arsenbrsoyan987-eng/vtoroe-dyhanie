@@ -54,8 +54,8 @@ const OFFERS = [
   },
   {
     icon: Tent,
-    title: 'Командные кемпы',
-    desc: 'Выезд на выходные: бег, трейл и ОФП на природе. Формат для тимбилдинга и корпоративов.',
+    title: 'Командные сборы',
+    desc: 'Выезд на выходные: бег, трейл и функциональная подготовка на природе. Формат для тимбилдинга и корпоративов.',
   },
   {
     icon: HeartPulse,
@@ -95,8 +95,8 @@ export default function CorporatePage() {
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/65 sm:text-lg">
             Организуем тренировки, соревнования и спортивные дни для компаний
-            любого размера. Направления школы — бег, трейл, вело, походы, ОФП,
-            лыжи и триатлон.
+            любого размера. Направления школы — лыжи, триатлон, вело, бег,
+            трейл, функциональная подготовка и походы.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -209,12 +209,12 @@ export default function CorporatePage() {
         </div>
       </section>
 
-      {/* Кемпы для команд */}
+      {/* Сборы для команд */}
       <section className="bg-navy py-16 text-paper lg:py-24">
         <div className="container-x grid gap-10 lg:grid-cols-2 lg:items-center">
           <div>
             <span className="eyebrow mb-4 text-brand">Выезды</span>
-            <h2 className="display text-4xl sm:text-5xl">Кемпы для команд</h2>
+            <h2 className="display text-4xl sm:text-5xl">Сборы для команд</h2>
             <p className="mt-5 max-w-lg text-base leading-relaxed text-white/70">
               Два-три дня на природе: тренировки утром, командные активности днём,
               разборы и баня вечером. Проживание, питание и логистику берём на себя.
@@ -235,7 +235,7 @@ export default function CorporatePage() {
               to="/camps"
               className="group mt-8 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-white"
             >
-              Посмотреть кемпы
+              Посмотреть сборы
               <ArrowRight className="h-4 w-4 text-brand transition-transform group-hover:translate-x-1" />
             </Link>
           </div>

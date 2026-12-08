@@ -135,7 +135,7 @@ export default function Seo() {
       if (camp && camp.published) {
         const where = camp.location ? `, ${camp.location}` : '';
         applySeo({
-          title: `${camp.name} — тренировочный кэмп`,
+          title: `${camp.name} — учебно-тренировочный сбор`,
           description: `${camp.name}: ${camp.startDate}${where}. ${camp.description}`.slice(0, 300),
           path: pathname,
           image: camp.image,

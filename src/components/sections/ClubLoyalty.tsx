@@ -3,9 +3,9 @@ import { ArrowRight, Coins } from 'lucide-react';
 import { CLUB_EARN, CLUB_TIERS, CLUB_WELCOME_POINTS } from '../../data/site';
 
 /**
- * Клуб лояльности: приветственные баллы, начисления и статусы.
+ * Школа лояльности: приветственные баллы, начисления и статусы.
  *
- * Блок сделан тёмным — он должен читаться как «внутренняя кухня» клуба
+ * Блок сделан тёмным — он должен читаться как «внутренняя кухня» школы
  * и контрастировать со светлой витриной вокруг.
  */
 export default function ClubLoyalty() {
@@ -70,7 +70,7 @@ export default function ClubLoyalty() {
             <div className="rounded-2xl bg-white/5 p-6 ring-1 ring-white/10">
               <div className="mb-4 flex items-baseline justify-between gap-4">
                 <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-white/55">
-                  Статусы клуба
+                  Статусы школы
                 </h3>
                 <span className="text-xs text-white/45">кэшбэк до {maxCashback}%</span>
               </div>

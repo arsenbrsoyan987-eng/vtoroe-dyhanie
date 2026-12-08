@@ -30,8 +30,7 @@ export default function Hero() {
   const stats = [
     { value: String(directions.length), label: 'Направлений' },
     { value: String(trainers.length), label: 'Тренеров' },
-    { value: city, label: 'Площадки в городе' },
-    { value: 'чашка кофе', label: 'Первое занятие' },
+    { value: city, label: 'Город' },
   ];
 
   return (
@@ -84,7 +83,7 @@ export default function Hero() {
         </div>
 
         {/* Цифры — нижняя полоса hero, как в афише */}
-        <dl className="mt-14 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-white/15 pt-8 sm:grid-cols-4">
+        <dl className="mt-14 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-white/15 pt-8 sm:grid-cols-3">
           {stats.map((stat) => (
             <div key={stat.label}>
               <dt className="sr-only">{stat.label}</dt>

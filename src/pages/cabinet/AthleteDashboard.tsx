@@ -113,7 +113,7 @@ export default function AthleteDashboard() {
       <PageHeader
         eyebrow="Мой сезон"
         title={`Привет, ${currentUser?.name ?? ''}!`}
-        subtitle="Записи на тренировки, результаты и баллы клуба — всё в одном месте."
+        subtitle="Записи на тренировки, результаты и баллы школы — всё в одном месте."
       />
 
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -127,7 +127,7 @@ export default function AthleteDashboard() {
         <StatCard icon={TrendingUp} label="Результаты" value={totalResults} to="/cabinet/results" />
         <StatCard
           icon={Sparkles}
-          label="Баллы клуба"
+          label="Баллы школы"
           value={loyalty.balance}
           hint={`статус «${loyalty.tier.name}»`}
           to="/cabinet/loyalty"

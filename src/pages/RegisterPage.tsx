@@ -81,7 +81,7 @@ export default function RegisterPage() {
               </h1>
               <p className="mt-4 text-base leading-relaxed text-graphite">
                 Аккаунт нужен, чтобы записываться на занятия, видеть историю
-                и копить баллы клуба. Заявку можно оставить и без регистрации.
+                и копить баллы школы. Заявку можно оставить и без регистрации.
               </p>
               <p className="mt-2 text-sm leading-relaxed text-graphite/70">
                 Если вы хотите записаться на индивидуальную или групповую тренировку, вы можете
@@ -90,7 +90,6 @@ export default function RegisterPage() {
 
               <ul className="mt-7 space-y-3">
                 {[
-                  'Первое занятие — по цене чашки кофе',
                   `+${CLUB_WELCOME_POINTS} приветственных баллов`,
                   'Запись и отмена — в один клик',
                   'Напоминания о тренировках',

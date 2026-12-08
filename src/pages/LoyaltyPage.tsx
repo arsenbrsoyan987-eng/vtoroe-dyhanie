@@ -31,7 +31,7 @@ export default function LoyaltyPage() {
         <div className="container-x">
           <span className="eyebrow mb-4 text-brand">
             <span className="h-[2px] w-8 bg-brand" />
-            Клуб
+            Школа
           </span>
           <h1 className="display max-w-3xl text-[2.5rem] sm:text-6xl lg:text-7xl">
             Программа лояльности
@@ -115,7 +115,7 @@ export default function LoyaltyPage() {
           {/* Статусы */}
           <div>
             <span className="eyebrow mb-4">Статусы</span>
-            <h2 className="display text-4xl text-ink sm:text-5xl">Уровни клуба</h2>
+            <h2 className="display text-4xl text-ink sm:text-5xl">Уровни школы</h2>
             <p className="mt-4 max-w-lg text-base leading-relaxed text-graphite">
               Статус растёт вместе с числом тренировок и открывает повышенный кэшбэк.
             </p>
@@ -165,7 +165,7 @@ export default function LoyaltyPage() {
               <div>
                 <h3 className="display text-lg">Подарочный сертификат</h3>
                 <p className="mt-1 text-sm text-white/65">
-                  Баллами оплачиваются программы, кемпы и мерч — но не сертификаты.
+                  Баллами оплачиваются программы, сборы и мерч — но не сертификаты.
                 </p>
               </div>
             </div>

@@ -91,7 +91,7 @@ export default function AdminCamps() {
     e.preventDefault();
     const name = form.name.trim();
     if (!name) {
-      toast('Укажите название кэмпа', 'error');
+      toast('Укажите название сбора', 'error');
       return;
     }
     if (form.endDate && form.endDate < form.startDate) {
@@ -120,14 +120,14 @@ export default function AdminCamps() {
     try {
       if (editingId) {
         await updateCamp(editingId, payload);
-        toast(`Кэмп обновлён: «${name}»`);
+        toast(`Сбор обновлён: «${name}»`);
       } else {
         await addCamp({ id: 'camp-' + Date.now(), ...payload });
-        toast(`Кэмп создан: «${name}»`);
+        toast(`Сбор создан: «${name}»`);
       }
       closeForm();
     } catch (err) {
-      toast(err instanceof Error ? err.message : 'Не удалось сохранить кэмп', 'error');
+      toast(err instanceof Error ? err.message : 'Не удалось сохранить сбор', 'error');
     } finally {
       setBusy(false);
     }
@@ -138,9 +138,9 @@ export default function AdminCamps() {
     try {
       await removeCamp(camp.id);
       setConfirmId(null);
-      toast(`Кэмп удалён: «${camp.name}»`, 'info');
+      toast(`Сбор удалён: «${camp.name}»`, 'info');
     } catch (err) {
-      toast(err instanceof Error ? err.message : 'Не удалось удалить кэмп', 'error');
+      toast(err instanceof Error ? err.message : 'Не удалось удалить сбор', 'error');
     } finally {
       setBusy(false);
     }
@@ -150,7 +150,7 @@ export default function AdminCamps() {
     <div className="mx-auto max-w-4xl">
       <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="mb-1 display text-2xl text-ink">Кэмпы</h1>
+          <h1 className="mb-1 display text-2xl text-ink">Учебно-тренировочные сборы</h1>
           <p className="text-sm text-graphite">
             {countNoun(camps.length, 'сбор', 'сбора', 'сборов')} · раздел видят все, править может только администратор
           </p>
@@ -166,7 +166,7 @@ export default function AdminCamps() {
             </>
           ) : (
             <>
-              <Plus className="mr-1.5 h-4 w-4" /> Новый кэмп
+              <Plus className="mr-1.5 h-4 w-4" /> Новый сбор
             </>
           )}
         </Button>
@@ -175,7 +175,7 @@ export default function AdminCamps() {
       {open && (
         <form onSubmit={submit} className="mb-6 space-y-4 rounded-2xl border border-line bg-paper shadow-card p-6">
           <h2 className="font-semibold text-ink">
-            {editingId ? 'Редактирование кэмпа' : 'Новый кэмп'}
+            {editingId ? 'Редактирование сбора' : 'Новый сбор'}
           </h2>
 
           <div>
@@ -186,7 +186,7 @@ export default function AdminCamps() {
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
               className={fieldClass}
-              placeholder="Осенний беговой кэмп в Карелии"
+              placeholder="Осенний беговой сбор в Карелии"
             />
           </div>
 
@@ -297,7 +297,7 @@ export default function AdminCamps() {
           <ImageUpload
             value={form.image}
             onChange={(image) => setForm({ ...form, image })}
-            label="Обложка кэмпа"
+            label="Обложка сбора"
           />
 
           <div>
@@ -337,7 +337,7 @@ export default function AdminCamps() {
 
           <div className="flex items-center gap-3">
             <Button type="submit" variant="primary" size="sm" disabled={busy}>
-              {editingId ? 'Сохранить' : 'Создать кэмп'}
+              {editingId ? 'Сохранить' : 'Создать сбор'}
             </Button>
             <button type="button" onClick={closeForm} className="text-xs text-graphite hover:text-ink">
               Отмена
@@ -442,7 +442,7 @@ export default function AdminCamps() {
 
         {sorted.length === 0 && (
           <div className="rounded-2xl border border-line bg-paper shadow-card p-8 text-center text-sm text-graphite">
-            Кэмпов пока нет — создайте первый.
+            Сборов пока нет — создайте первый.
           </div>
         )}
       </div>

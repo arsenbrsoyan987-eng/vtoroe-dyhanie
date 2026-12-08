@@ -6,6 +6,7 @@ import { useTrainers } from '../store/trainersStore';
 import { useDirections } from '../store/directionsStore';
 import { displayValue, realValue } from '../lib/placeholder';
 import { countNoun } from '../lib/plural';
+import { EMPTY_SECTION } from '../data/site';
 
 /**
  * Команда школы: фильтр по направлениям и поиск по имени.
@@ -225,9 +226,7 @@ export default function TrainersPage() {
           )}
 
           {trainers.length === 0 && (
-            <p className="py-16 text-center text-sm text-graphite">
-              Информация о тренерах скоро появится — карточки заполняются в кабинете.
-            </p>
+            <p className="py-16 text-center text-sm text-graphite">{EMPTY_SECTION}</p>
           )}
         </div>
       </section>

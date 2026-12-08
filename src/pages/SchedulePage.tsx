@@ -9,6 +9,7 @@ import { freeSpots } from '../lib/access';
 import { MONTHS, WEEK_DAYS, formatDate, isPastDate, todayISO } from '../lib/date';
 import { displayValue, realValue } from '../lib/placeholder';
 import { countNoun } from '../lib/plural';
+import { EMPTY_SECTION } from '../data/site';
 import Button from '../components/ui/Button';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 
@@ -101,8 +102,7 @@ export default function SchedulePage() {
             Расписание
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/65 sm:text-lg">
-            Групповые и персональные занятия школы. Первое занятие — по цене
-            чашки кофе: выберите удобную дату и площадку.
+            Групповые и персональные занятия школы: выберите удобную дату и площадку.
           </p>
         </div>
       </section>
@@ -188,9 +188,7 @@ export default function SchedulePage() {
               <div className="space-y-3">
                 {list.length === 0 ? (
                   <div className="rounded-2xl border border-dashed border-line bg-mist p-12 text-center text-sm text-graphite">
-                    {tab === 'upcoming'
-                      ? 'Пока нет запланированных тренировок — загляните позже'
-                      : 'Прошедших тренировок нет'}
+                    {EMPTY_SECTION}
                   </div>
                 ) : (
                   list.map((t) => {

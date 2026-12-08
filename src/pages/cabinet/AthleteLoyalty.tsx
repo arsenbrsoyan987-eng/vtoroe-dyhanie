@@ -44,11 +44,11 @@ export default function AthleteLoyalty() {
     <div className="mx-auto max-w-4xl">
       <PageHeader
         eyebrow="Аккаунт"
-        title="Баллы клуба"
-        subtitle="Баллы приходят за посещённые тренировки, сборы и гонки. 1 балл = 1 ₽ — ими можно закрыть до 100% стоимости программ, кемпов и мерча."
+        title="Баллы школы"
+        subtitle="Баллы приходят за посещённые тренировки, сборы и гонки. 1 балл = 1 ₽ — ими можно закрыть до 100% стоимости программ, сборов и мерча."
         actions={
           <ActionButton to="/loyalty" variant="outline">
-            Как работает клуб
+            Как работает школа
           </ActionButton>
         }
       />
@@ -98,7 +98,7 @@ export default function AthleteLoyalty() {
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="text-[0.62rem] font-bold uppercase tracking-[0.14em] text-graphite">
-              Статус клуба
+              Статус школы
             </p>
             <p className="display mt-1 text-2xl text-ink">{summary.tier.name}</p>
             <p className="mt-1 text-xs text-graphite">
@@ -242,7 +242,7 @@ export default function AthleteLoyalty() {
             ))}
           </ul>
           <p className="mt-4 rounded-xl bg-navy/5 px-3 py-2.5 text-[0.68rem] leading-relaxed text-navy">
-            Списать баллы можно у администратора при оплате абонемента, кемпа или
+            Списать баллы можно у администратора при оплате абонемента, сбора или
             мерча: скажите, сколько списать, — остаток доплатите картой.
           </p>
         </Panel>

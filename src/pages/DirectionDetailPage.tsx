@@ -37,6 +37,7 @@ import { CLUB_WELCOME_POINTS } from '../data/site';
 import { isFilled, realValue } from '../lib/placeholder';
 import { plural } from '../lib/plural';
 import { isPastDate } from '../lib/date';
+import { EMPTY_SECTION } from '../data/site';
 
 /** Иконки шагов занятия: тексты живут в site.ts, порядок один для всех направлений */
 const LESSON_ICONS = [Target, Activity, Snowflake, BadgeCheck];
@@ -117,7 +118,6 @@ export default function DirectionDetailPage() {
           : 'тренера в команде',
     },
     { value: `+${CLUB_WELCOME_POINTS}`, label: 'баллов после регистрации' },
-    { value: 'чашка кофе', label: 'первое занятие' },
   ];
 
   return (
@@ -166,7 +166,7 @@ export default function DirectionDetailPage() {
             </a>
           </div>
 
-          <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-7 border-t border-white/15 pt-8 sm:grid-cols-4">
+          <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-7 border-t border-white/15 pt-8 sm:grid-cols-3">
             {heroStats.map((s) => (
               <div key={s.label}>
                 <dt className="sr-only">{s.label}</dt>
@@ -276,10 +276,7 @@ export default function DirectionDetailPage() {
               ))}
             </ul>
           ) : (
-            <p className="mt-8 rounded-2xl border border-white/15 bg-white/5 p-6 text-sm text-white/65">
-              Маршруты и площадки направления появятся в админке — тогда блок
-              соберётся автоматически.
-            </p>
+            <p className="mt-8 rounded-2xl border border-white/15 bg-white/5 p-6 text-sm text-white/65">{EMPTY_SECTION}</p>
           )}
         </div>
       </section>
@@ -453,7 +450,6 @@ export default function DirectionDetailPage() {
             <h2 className="display text-4xl sm:text-5xl">Не знаете, с чего начать?</h2>
             <p className="mt-5 max-w-lg text-base leading-relaxed text-white/70">
               Расскажите о своём уровне и цели — тренер подберёт группу и формат.
-              Первое занятие — по цене чашки кофе и без абонемента.
             </p>
 
             <div className="mt-10">

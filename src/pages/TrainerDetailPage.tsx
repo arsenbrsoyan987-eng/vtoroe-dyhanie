@@ -7,6 +7,7 @@ import { useTrainings } from '../store/trainingsStore';
 import { useDirections } from '../store/directionsStore';
 import { formatDate, isPastDate } from '../lib/date';
 import { displayValue, realValue } from '../lib/placeholder';
+import { EMPTY_SECTION } from '../data/site';
 
 export default function TrainerDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -165,9 +166,7 @@ export default function TrainerDetailPage() {
           <aside className="lg:sticky lg:top-28">
             <h2 className="display mb-4 text-xl text-ink">Ближайшие тренировки</h2>
             {sessions.length === 0 ? (
-              <p className="rounded-2xl border border-dashed border-line bg-mist px-4 py-6 text-sm text-graphite">
-                Пока нет запланированных тренировок у этого тренера.
-              </p>
+              <p className="rounded-2xl border border-dashed border-line bg-mist px-4 py-6 text-sm text-graphite">{EMPTY_SECTION}</p>
             ) : (
               <ul className="space-y-2.5">
                 {sessions.slice(0, 5).map((t) => (

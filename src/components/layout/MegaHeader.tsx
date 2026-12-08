@@ -25,18 +25,18 @@ const NAV_GROUPS = [
   {
     label: 'Направления',
     items: [
-      { path: '/directions/running', label: 'Бег' },
-      { path: '/directions/trail', label: 'Трейлраннинг' },
-      { path: '/directions/cycling', label: 'Велоспорт' },
-      { path: '/directions/hiking', label: 'Походы' },
       { path: '/directions/ski', label: 'Лыжи' },
       { path: '/directions/triathlon', label: 'Триатлон' },
+      { path: '/directions/cycling', label: 'Велоспорт' },
+      { path: '/directions/running', label: 'Бег' },
+      { path: '/directions/trail', label: 'Трейлраннинг' },
       { path: '/directions/functional', label: 'Функциональная подготовка' },
+      { path: '/directions/hiking', label: 'Походы' },
     ],
   },
   {
-    label: 'Кемпы и сборы',
-    items: [{ path: '/camps', label: 'Все кемпы' }],
+    label: 'Учебно-тренировочные сборы',
+    items: [{ path: '/camps', label: 'Все сборы' }],
   },
   {
     label: 'Локации',
@@ -63,6 +63,7 @@ export default function MegaHeader() {
   const phones = useSettingList('phones');
   const phone = phones[0] ?? '';
   const socialMax = useSetting('socialMax');
+  const city = useSetting('city');
   const sections = useSections();
   const { currentUser } = useAuth();
 
@@ -96,7 +97,7 @@ export default function MegaHeader() {
     <header className="fixed inset-x-0 top-0 z-50 bg-white/90 backdrop-blur-md border-b border-line">
       {/* Top bar: город + телефон */}
       <div className="hidden md:flex items-center justify-between bg-navy text-white/80 text-xs px-8 py-1.5">
-        <span>Москва · Тренировки на городских площадках</span>
+        <span>{city}</span>
         <div className="flex items-center gap-4">
           {phone && (
             <a href={telHref(phone)} className="text-white hover:text-brand transition-colors">

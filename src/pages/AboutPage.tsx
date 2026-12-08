@@ -1,5 +1,3 @@
-import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import { useSetting } from '../store/settingsStore';
 
@@ -30,8 +28,8 @@ export default function AboutPage() {
             Армен Брсоян
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/70 sm:text-lg">
-            Создатель школы циклических видов спорта «Второе Дыхание».
-            Рассказываю, зачем она появилась и во что мы верим.
+            Основатель школы циклических видов спорта «Второе Дыхание»
+            Рассказываю, зачем она появилась и во что мы верим
           </p>
         </div>
       </section>
@@ -41,11 +39,11 @@ export default function AboutPage() {
         <div className="container-x">
           <div className="mx-auto max-w-3xl">
             <p className="display text-2xl leading-snug text-ink sm:text-3xl">
-              Почему школа? Школа — это семья.
+              Почему школа? Школа — это семья!
             </p>
             <p className="mt-4 text-lg leading-relaxed text-graphite">
               Самое главное, самое ценное, в чём нуждается человек, — и атлет
-              не исключение.
+              не исключение
             </p>
 
             <div className="mt-10 space-y-6 text-base leading-relaxed text-ink/85">
@@ -76,13 +74,12 @@ export default function AboutPage() {
               </p>
 
               <p>
-                А ещё за моей спиной не было спортивно-юношеских школ, секций
-                по лыжным гонкам, тем паче по триатлону. Поэтому я не понаслышке
-                знаю, как сложно подобрать интересную и продуктивную тренировку
-                лыжнику в бесснежный период и, напротив, — велосипедисту или
-                триатлонисту тренироваться зимой. Как сложно придать мотивацию,
-                чтобы выйти на одну из сложнейших тренировок лыжника-гонщика —
-                имитацию.
+                Поэтому я не понаслышке знаю, как сложно подобрать интересную и
+                продуктивную тренировку лыжнику в бесснежный период и, напротив,
+                — велосипедисту или триатлонисту тренироваться зимой. Как сложно
+                придать мотивацию, чтобы выйти на одну из сложнейших тренировок
+                лыжника-гонщика — имитацию, и как итог — систематизировать всё
+                это в готовые решения.
               </p>
 
               <p>
@@ -92,7 +89,6 @@ export default function AboutPage() {
                 на тренировке, как вообще на неё идти? Пришлось погружаться
                 в недра физиологии и биомеханики, анализировать труды известных
                 тренеров и атлетов, тестировать планы — прежде всего на себе.
-                И как итог — систематизировать всё это в готовые решения.
               </p>
 
               <p>
@@ -139,63 +135,7 @@ export default function AboutPage() {
                 />
               </div>
             )}
-
-            {/* Дальше — остальные микроразделы «О школе» */}
-            <div className="mt-14 border-t border-line pt-10">
-              <p className="text-[0.7rem] font-bold uppercase tracking-[0.12em] text-graphite">
-                Дальше о школе
-              </p>
-              <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                <Link
-                  to="/trainers"
-                  className="card-lift card-lift-hover group flex items-center justify-between gap-4 p-6"
-                >
-                  <div>
-                    <h2 className="display text-lg text-ink">Команда</h2>
-                    <p className="mt-1 text-sm text-graphite">
-                      Тренеры, которые ведут группы
-                    </p>
-                  </div>
-                  <ArrowRight className="h-5 w-5 shrink-0 text-brand transition-transform group-hover:translate-x-1" />
-                </Link>
-                <Link
-                  to="/loyalty"
-                  className="card-lift card-lift-hover group flex items-center justify-between gap-4 p-6"
-                >
-                  <div>
-                    <h2 className="display text-lg text-ink">Программа лояльности</h2>
-                    <p className="mt-1 text-sm text-graphite">
-                      Баллы за тренировки и старты
-                    </p>
-                  </div>
-                  <ArrowRight className="h-5 w-5 shrink-0 text-brand transition-transform group-hover:translate-x-1" />
-                </Link>
-              </div>
-            </div>
           </div>
-        </div>
-      </section>
-
-      <section className="bg-mist py-16 lg:py-20">
-        <div className="container-x text-center">
-          <h2 className="display text-3xl text-ink sm:text-4xl">
-            Приходите на пробную тренировку
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-base text-graphite">
-            Первое занятие — по цене чашки кофе: посмотрите, как устроена школа изнутри,
-            и познакомьтесь с тренером.
-          </p>
-          <p className="mx-auto mt-2 max-w-xl text-sm text-graphite/70">
-            Если вы хотите записаться на индивидуальную или групповую тренировку, вы можете
-            выбрать тренера на сайте и записаться к нему лично либо оставить заявку у администратора.
-          </p>
-          <Link
-            to="/register"
-            className="mt-5 inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-bold uppercase tracking-wide text-white transition-all hover:bg-brand-dark active:scale-95"
-          >
-            Оставить заявку
-            <ArrowRight className="h-4 w-4" />
-          </Link>
         </div>
       </section>
     </>

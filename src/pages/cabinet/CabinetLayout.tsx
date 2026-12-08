@@ -44,7 +44,7 @@ const ATHLETE_NAV: NavGroup[] = [
   {
     title: 'Аккаунт',
     items: [
-      { to: '/cabinet/loyalty', icon: Sparkles, label: 'Баллы клуба' },
+      { to: '/cabinet/loyalty', icon: Sparkles, label: 'Баллы школы' },
       { to: '/cabinet/payment', icon: CreditCard, label: 'Абонемент' },
       { to: '/cabinet/notifications', icon: Bell, label: 'Уведомления' },
       { to: '/cabinet/settings', icon: Settings, label: 'Настройки' },
@@ -91,7 +91,7 @@ const ADMIN_NAV: NavGroup[] = [
       { to: '/cabinet/admin/pricing', icon: Tag, label: 'Стоимость' },
       { to: '/cabinet/admin/news', icon: Newspaper, label: 'Новости' },
       { to: '/cabinet/admin/events', icon: PartyPopper, label: 'Мероприятия' },
-      { to: '/cabinet/admin/camps', icon: Tent, label: 'Кэмпы' },
+      { to: '/cabinet/admin/camps', icon: Tent, label: 'Сборы' },
       { to: '/cabinet/admin/routes', icon: MapPin, label: 'Маршруты' },
       { to: '/cabinet/admin/testimonials', icon: Quote, label: 'Отзывы' },
       { to: '/cabinet/admin/pages', icon: FileText, label: 'Страницы' },

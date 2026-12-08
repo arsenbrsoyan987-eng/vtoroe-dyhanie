@@ -39,10 +39,9 @@ export default function About() {
     .filter(Boolean);
 
   const stats = [
-    { value: String(directions.length), label: 'Направления' },
+    { value: String(directions.length), label: 'Виды' },
     { value: String(trainers.length), label: 'Тренера в команде' },
-    { value: city, label: 'Город и площадки' },
-    { value: 'чашка кофе', label: 'Первое занятие' },
+    { value: city, label: 'Город' },
   ];
 
   return (
@@ -84,7 +83,7 @@ export default function About() {
                 <p className="mt-6 text-base leading-relaxed text-graphite">{prioritiesTitle}</p>
               ))}
 
-            <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line pt-8 sm:grid-cols-4">
+            <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line pt-8 sm:grid-cols-3">
               {stats.map((stat) => (
                 <div key={stat.label}>
                   <dt className="sr-only">{stat.label}</dt>
@@ -112,13 +111,6 @@ export default function About() {
                   img.src = '/images/about.svg';
                 }}
               />
-            </div>
-            {/* Плашка с обещанием — держит взгляд на фото */}
-            <div className="absolute -bottom-5 left-5 rounded-2xl bg-brand px-5 py-4 text-white shadow-lift">
-              <div className="display text-xl">Первое занятие</div>
-              <div className="text-[0.7rem] uppercase tracking-[0.14em] text-white/80">
-                по цене чашки кофе
-              </div>
             </div>
           </div>
         </div>
