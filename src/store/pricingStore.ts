@@ -45,6 +45,14 @@ function fromRow(row: PricingRow): PricingItem {
 }
 
 const listeners = new Set<() => void>();
+/**
+ * Один и тот же массив для всех вызовов.
+ *
+ * useSyncExternalStore сравнивает снапшоты по ссылке: если возвращать
+ * `[...pricingSeed]`, каждая проверка даёт «новые данные», React уходит
+ * в бесконечный ре-рендер и падает с ошибкой «Maximum update depth exceeded».
+ */
+const SEED: PricingItem[] = pricingSeed;
 let cache: PricingItem[] | null = null;
 let started = false;
 let channel: ReturnType<typeof supabase.channel> | null = null;
@@ -72,7 +80,7 @@ export async function reloadPricing(): Promise<PricingItem[]> {
   if (error) {
     /** Таблицы ещё нет — показываем прайс из сборки, чтобы блок не исчез */
     usingSeed = true;
-    cache = [...pricingSeed];
+    cache = SEED;
     emit();
     return cache;
   }
@@ -113,7 +121,7 @@ function subscribe(listener: () => void) {
 
 function getPricing(): PricingItem[] {
   ensureStarted();
-  return cache ?? [...pricingSeed];
+  return cache ?? SEED;
 }
 
 export const pricingStore = {
