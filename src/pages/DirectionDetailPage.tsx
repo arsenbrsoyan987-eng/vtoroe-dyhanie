@@ -14,6 +14,7 @@ import Breadcrumbs from '../components/ui/Breadcrumbs';
 import FaqAccordion from '../components/ui/FaqAccordion';
 import LeadForm from '../components/ui/LeadForm';
 import Pricing from '../components/sections/Pricing';
+import TrainingFormats from '../components/sections/TrainingFormats';
 import { useDirections } from '../store/directionsStore';
 import { useTrainings } from '../store/trainingsStore';
 import { useTrainers } from '../store/trainersStore';
@@ -400,8 +401,11 @@ export default function DirectionDetailPage() {
         </div>
       </section>
 
+      {/* ───────────── Форматы занятий ───────────── */}
+      <TrainingFormats />
+
       {/* ───────────── Стоимость ───────────── */}
-      {/* Прайс показываем только там, где цены уже утверждены */}
+      {/* Прайс сейчас лыжный: групповые и персональные тарифы сезона */}
       {direction.id === 'ski' && <Pricing />}
 
       {/* ───────────── Истории учеников ───────────── */}

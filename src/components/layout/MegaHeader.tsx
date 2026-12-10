@@ -15,11 +15,11 @@ import SocialIcon from '../ui/SocialIcons';
 
 const NAV_GROUPS = [
   {
-    label: 'О школе',
+    label: 'О нас',
     items: [
-      { path: '/about', label: 'О нас' },
-      { path: '/trainers', label: 'Команда' },
-      { path: '/loyalty', label: 'Программа лояльности' },
+      { path: '/about', label: 'О школе' },
+      { path: '/trainers', label: 'Команда тренеров' },
+      { path: '/news', label: 'Новости' },
     ],
   },
   {
@@ -39,16 +39,8 @@ const NAV_GROUPS = [
     items: [{ path: '/camps', label: 'Все сборы' }],
   },
   {
-    label: 'Локации',
-    items: [{ path: '/zones', label: 'Все локации' }],
-  },
-  {
     label: 'Мероприятия',
     items: [{ path: '/events', label: 'Афиша стартов' }],
-  },
-  {
-    label: 'Блог',
-    items: [{ path: '/news', label: 'Статьи' }],
   },
 ];
 

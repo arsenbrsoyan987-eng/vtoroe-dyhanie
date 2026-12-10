@@ -171,7 +171,7 @@ export interface Testimonial {
 /** Позиция прайса: тариф, абонемент или план подготовки */
 export interface PricingItem {
   id: string;
-  /** Ключ блока: group | personal | pair | plan — порядок задаёт sort_order */
+  /** Ключ блока: group | personal — порядок задаёт sort_order */
   category: string;
   /** Заголовок блока, берётся из первой позиции блока */
   categoryTitle: string;

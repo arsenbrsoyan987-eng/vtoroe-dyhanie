@@ -39,12 +39,10 @@ type FormState = typeof EMPTY_FORM;
 const CATEGORY_HINTS: Record<string, string> = {
   group: 'Групповые тренировки',
   personal: 'Индивидуальные тренировки',
-  pair: 'Тренировки в паре',
-  plan: 'Индивидуальный тренировочный план',
 };
 
 /** Порядок блоков на витрине — тот же, что в компоненте Pricing */
-const CATEGORY_ORDER = ['group', 'personal', 'pair', 'plan'];
+const CATEGORY_ORDER = ['group', 'personal'];
 
 export default function AdminPricing() {
   const items = usePricing();

@@ -22,32 +22,28 @@ const PROGRAM_LINKS = [
   { to: '/directions/ski', label: 'Лыжные гонки' },
   { to: '/directions/triathlon', label: 'Триатлон' },
   { to: '/directions/functional', label: 'Функциональная подготовка' },
+  { to: '/camps', label: 'Учебно-тренировочные сборы' },
 ];
 
-const SCHOOL_LINKS = [
-  { to: '/directions', label: 'Все направления' },
-  { to: '/zones', label: 'Локации' },
-  { to: '/camps', label: 'Учебно-тренировочные сборы' },
-  { to: '/events', label: 'Мероприятия и старты' },
+/** Служебная строка под колонками: разделы школы и документы */
+const SERVICE_LINKS = [
+  { to: '/about', label: 'О школе' },
+  { to: '/trainers', label: 'Команда тренеров' },
+  { to: '/news', label: 'Новости' },
+  { to: '/events', label: 'Мероприятия' },
   { to: '/routes', label: 'Маршруты' },
   { to: '/results', label: 'Результаты' },
   { to: '/corporate', label: 'Корпоративный спорт' },
-];
-
-const ABOUT_LINKS = [
-  { to: '/about', label: 'О нас' },
-  { to: '/trainers', label: 'Команда' },
-  { to: '/loyalty', label: 'Программа лояльности' },
-  { to: '/news', label: 'Статьи' },
-  { to: '/certificate', label: 'Подарочный сертификат' },
+  { to: '/loyalty', label: 'Лояльность' },
+  { to: '/certificate', label: 'Сертификат' },
   { to: '/privacy', label: 'Политика конфиденциальности' },
 ];
 
 /**
- * Мега-футер из четырёх колонок: программы, школа, о школе, контакты.
+ * Футер из двух колонок: направления и контакты.
  *
- * Структура повторяет афишную сетку витрины — посетитель находит нужный
- * раздел, не прокручивая страницу вверх к меню.
+ * Разделы школы и документы вынесены в служебную строку: держать их
+ * отдельными колонками значило повторять пункты шапки.
  */
 export default function Footer() {
   const [subscribed, setSubscribed] = useState(false);
@@ -83,40 +79,12 @@ export default function Footer() {
   return (
     <footer className="bg-navy text-white/70">
       <div className="container-x py-14 lg:py-20">
-        <div className="grid grid-cols-2 gap-10 lg:grid-cols-4">
+        <div className="grid gap-10 lg:grid-cols-2">
           {/* Направления и программы */}
           <div>
             <h3 className="display mb-5 text-sm text-white">Направления<br />и программы</h3>
-            <ul className="space-y-2.5">
+            <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               {PROGRAM_LINKS.map((link) => (
-                <li key={link.to}>
-                  <Link to={link.to} className="text-sm text-white/60 transition-colors hover:text-white">
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Школа */}
-          <div>
-            <h3 className="display mb-5 text-sm text-white">Школа</h3>
-            <ul className="space-y-2.5">
-              {SCHOOL_LINKS.map((link) => (
-                <li key={link.to}>
-                  <Link to={link.to} className="text-sm text-white/60 transition-colors hover:text-white">
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* О школе */}
-          <div>
-            <h3 className="display mb-5 text-sm text-white">О школе</h3>
-            <ul className="space-y-2.5">
-              {ABOUT_LINKS.map((link) => (
                 <li key={link.to}>
                   <Link to={link.to} className="text-sm text-white/60 transition-colors hover:text-white">
                     {link.label}
@@ -134,7 +102,7 @@ export default function Footer() {
           </div>
 
           {/* Контакты и рассылка */}
-          <div className="col-span-2 lg:col-span-1">
+          <div>
             <h3 className="display mb-5 text-sm text-white">Контакты</h3>
             <ul className="space-y-3 text-sm">
               <li className="text-white/60">{city}</li>
@@ -208,30 +176,44 @@ export default function Footer() {
         </div>
 
         {/* Нижняя строка */}
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row sm:items-center">
-          <div className="flex items-center gap-3">
-            <span className="flex items-center rounded-lg bg-white px-2.5 py-1.5">
-              <img
-                src={logoUrl}
-                alt={`Логотип ${fullName}`}
-                className="h-8 w-auto object-contain"
-                onError={(e) => {
-                  const img = e.currentTarget;
-                  if (img.dataset.fallback) return;
-                  img.dataset.fallback = '1';
-                  img.src = '/logo.jpg';
-                }}
-              />
-            </span>
-            <p className="text-xs text-white/40">
-              {footerText || `© ${CURRENT_YEAR} ${siteName}. Все права защищены.`}
-            </p>
+        <div className="mt-12 border-t border-white/10 pt-8">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            {SERVICE_LINKS.map((link) => (
+              <Link
+                key={link.to}
+                to={link.to}
+                className="text-xs text-white/50 transition-colors hover:text-white"
+              >
+                {link.label}
+              </Link>
+            ))}
           </div>
-          <div className="flex flex-wrap items-center gap-4">
-            <p className="text-xs text-white/40">{addressNote}</p>
-            <Link to="/cabinet" className="text-xs text-white/50 transition-colors hover:text-white">
-              Личный кабинет
-            </Link>
+
+          <div className="mt-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+            <div className="flex items-center gap-3">
+              <span className="flex items-center rounded-lg bg-white px-2.5 py-1.5">
+                <img
+                  src={logoUrl}
+                  alt={`Логотип ${fullName}`}
+                  className="h-8 w-auto object-contain"
+                  onError={(e) => {
+                    const img = e.currentTarget;
+                    if (img.dataset.fallback) return;
+                    img.dataset.fallback = '1';
+                    img.src = '/logo.jpg';
+                  }}
+                />
+              </span>
+              <p className="text-xs text-white/40">
+                {footerText || `© ${CURRENT_YEAR} ${siteName}. Все права защищены.`}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-4">
+              <p className="text-xs text-white/40">{addressNote}</p>
+              <Link to="/cabinet" className="text-xs text-white/50 transition-colors hover:text-white">
+                Личный кабинет
+              </Link>
+            </div>
           </div>
         </div>
       </div>

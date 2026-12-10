@@ -11,12 +11,15 @@ export default function Partners() {
   const items = [...PARTNERS, ...PARTNERS];
 
   return (
-    <section className="border-b border-line bg-mist py-14">
+    <section className="border-y border-line bg-mist py-16 lg:py-20">
       <div className="container-x mb-8">
         <div className="flex items-center gap-3">
           <Handshake className="h-4 w-4 text-brand" />
-          <span className="eyebrow">Партнёры и друзья школы</span>
+          <span className="eyebrow">Сотрудничество</span>
         </div>
+        <h2 className="display mt-4 max-w-2xl text-4xl text-ink sm:text-5xl">
+          Партнёры школы
+        </h2>
       </div>
 
       {/* Лента декоративная: абсолютное позиционирование внутри обрезки,
@@ -26,7 +29,7 @@ export default function Partners() {
           {items.map((name, i) => (
             <div
               key={`${name}-${i}`}
-              className="flex h-16 w-64 shrink-0 items-center justify-center rounded-xl border border-line bg-paper px-6 text-sm font-semibold uppercase tracking-wide text-graphite"
+              className="flex h-16 w-64 shrink-0 items-center justify-center rounded-xl border border-line bg-paper px-6 text-center text-sm font-semibold uppercase tracking-wide text-graphite"
             >
               {name}
             </div>
