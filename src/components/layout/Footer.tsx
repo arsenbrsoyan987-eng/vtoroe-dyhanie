@@ -31,6 +31,8 @@ const SERVICE_LINKS = [
   { to: '/trainers', label: 'Команда тренеров' },
   { to: '/news', label: 'Новости' },
   { to: '/events', label: 'Мероприятия' },
+  { to: '/partners', label: 'Партнёры' },
+  { to: '/vacancies', label: 'Вакансии' },
   { to: '/routes', label: 'Маршруты' },
   { to: '/results', label: 'Результаты' },
   { to: '/corporate', label: 'Корпоративный спорт' },
@@ -72,8 +74,11 @@ export default function Footer() {
     ] as { id: SocialId; url: string }[]
   ).filter((s) => s.url.trim());
 
+  // Раздел из базы с тем же названием, что и ссылка в служебной строке,
+  // не нужна: «О школе» иначе показывается дважды на одной странице.
+  const serviceLabels = new Set(SERVICE_LINKS.map((l) => l.label));
   const dynamicLinks = sections
-    .filter((s) => s.published)
+    .filter((s) => s.published && !serviceLabels.has(s.title.trim()))
     .map((s) => ({ to: `/section/${s.slug}`, label: s.title }));
 
   return (

@@ -4,6 +4,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useSetting, useSettingList } from '../../store/settingsStore';
 import { useSections } from '../../store/sectionsStore';
 import { telHref } from '../../data/club';
+import { NAV_GROUPS, NAV_LABELS } from '../../data/nav';
 import Button from '../ui/Button';
 import {
   Menu,
@@ -12,37 +13,6 @@ import {
   ChevronDown,
 } from 'lucide-react';
 import SocialIcon from '../ui/SocialIcons';
-
-const NAV_GROUPS = [
-  {
-    label: 'О нас',
-    items: [
-      { path: '/about', label: 'О школе' },
-      { path: '/trainers', label: 'Команда тренеров' },
-      { path: '/news', label: 'Новости' },
-    ],
-  },
-  {
-    label: 'Направления',
-    items: [
-      { path: '/directions/ski', label: 'Лыжи' },
-      { path: '/directions/triathlon', label: 'Триатлон' },
-      { path: '/directions/cycling', label: 'Велоспорт' },
-      { path: '/directions/running', label: 'Бег' },
-      { path: '/directions/trail', label: 'Трейлраннинг' },
-      { path: '/directions/functional', label: 'Функциональная подготовка' },
-      { path: '/directions/hiking', label: 'Походы' },
-    ],
-  },
-  {
-    label: 'Учебно-тренировочные сборы',
-    items: [{ path: '/camps', label: 'Все сборы' }],
-  },
-  {
-    label: 'Мероприятия',
-    items: [{ path: '/events', label: 'Афиша стартов' }],
-  },
-];
 
 /** Мега-шапка: шапка с выпадающими группами и контактами */
 export default function MegaHeader() {
@@ -59,8 +29,11 @@ export default function MegaHeader() {
   const sections = useSections();
   const { currentUser } = useAuth();
 
+  // Раздел из базы с тем же названием, что и пункт меню, — дубль:
+  // «О школе» уже есть в группе «О нас», второй такой же пункт в конце
+  // навигации только сбивает с толку.
   const dynamicLinks = sections
-    .filter((s) => s.published)
+    .filter((s) => s.published && !NAV_LABELS.has(s.title.trim()))
     .map((s) => ({ path: `/section/${s.slug}`, label: s.title }));
 
   // Закрываем мобильное меню при переходе

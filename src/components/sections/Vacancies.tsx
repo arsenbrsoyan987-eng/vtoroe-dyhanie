@@ -1,25 +1,15 @@
+import { Link } from 'react-router-dom';
 import { Briefcase, ArrowRight } from 'lucide-react';
 import { useSetting, useSettingList } from '../../store/settingsStore';
 import { telHref } from '../../data/club';
+import { VACANCIES } from '../../data/vacancies';
 
 /**
- * Вакансии школы.
+ * Вакансии школы на главной.
  *
- * Отдельной страницы нет: вакансий пока немного, и блок на главной читается
- * лучше, чем пустая страница. Отклик — на телефон и почту школы из настроек.
+ * Сам список и страница /vacancies живут в одном месте, а блок на главной
+ * показывает первые две позиции и ведёт на полную страницу.
  */
-const VACANCIES = [
-  {
-    title: 'Тренер по циклическим видам спорта',
-    format: 'Частичная занятость · Москва',
-    desc: 'Групповые и индивидуальные тренировки по бегу, лыжам, велоспорту или триатлону. Ждём спортивный опыт и желание работать с новичками.',
-  },
-  {
-    title: 'Администратор тренировок',
-    format: 'Удалённо · гибкий график',
-    desc: 'Запись на тренировки, расписание, коммуникация с атлетами и тренерами. Нужны внимательность и уверенный телефон.',
-  },
-];
 
 export default function Vacancies() {
   const phones = useSettingList('phones');
@@ -37,6 +27,12 @@ export default function Vacancies() {
           <p className="max-w-sm text-sm leading-relaxed text-graphite">
             Мы растём и ищем людей, которым близка идея движения и работы с людьми.
           </p>
+          <Link
+            to="/vacancies"
+            className="shrink-0 text-sm font-semibold uppercase tracking-wide text-ink underline decoration-brand decoration-2 underline-offset-4"
+          >
+            Все вакансии
+          </Link>
         </div>
 
         <div className="grid gap-4 md:grid-cols-2">

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { useCards, useSections } from '../../store/sectionsStore';
+import { NAV_LABELS } from '../../data/nav';
 
 /**
  * Плитки разделов, созданных администратором.
@@ -22,7 +23,10 @@ export default function DynamicSections() {
     // Раздел без карточек остаётся плиткой, если у него есть описание:
     // иначе удаление единственной (пустой) карточки снимает весь раздел
     // с главной, а страница раздела с текстом никуда не девается.
-    .filter((x) => x.count > 0 || Boolean(x.sec.description?.trim()));
+    .filter((x) => x.count > 0 || Boolean(x.sec.description?.trim()))
+    // Плитка с названием пункта меню повторяет его на той же странице:
+    // «О школе» и так есть в шапке, футере и первом блоке главной.
+    .filter((x) => !NAV_LABELS.has(x.sec.title.trim()));
 
   if (visible.length === 0) return null;
 
