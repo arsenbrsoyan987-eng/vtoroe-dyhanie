@@ -22,6 +22,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { path: '/about', label: 'О школе' },
       { path: '/trainers', label: 'Команда тренеров' },
       { path: '/news', label: 'Новости' },
+      { path: '/news', label: 'Блог' },
     ],
   },
   {
@@ -41,8 +42,11 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [{ path: '/camps', label: 'Все сборы' }],
   },
   {
-    label: 'Партнёры',
-    items: [{ path: '/partners', label: 'Партнёры школы' }],
+    label: 'Партнёрам',
+    items: [
+      { path: '/partners', label: 'Партнёры школы' },
+      { path: '/partners#partner-lead', label: 'Стать партнёром' },
+    ],
   },
   {
     label: 'Вакансии',
