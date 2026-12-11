@@ -44,7 +44,7 @@ export const NAV_GROUPS: NavGroup[] = [
   {
     label: 'Партнёрам',
     items: [
-      { path: '/partners', label: 'Партнёры школы' },
+      { path: '/partners', label: 'Партнёрам школы' },
       { path: '/partners#partner-lead', label: 'Стать партнёром' },
     ],
   },
