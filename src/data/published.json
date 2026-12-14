@@ -342,8 +342,17 @@
         "Прогулочный билет на курорт «Газпром Поляна»",
         "Финальная вечеринка и сувенир"
       ],
-      "image": "/images/ski.jpg",
-      "images": [],
+      "image": "/images/camps/polyana-1389-hotel.jpg",
+      "images": [
+        "/images/camps/polyana-1389-hotel.jpg",
+        "/images/camps/polyana-1389-spa.jpg",
+        "/images/camps/polyana-1389-pool.jpg",
+        "/images/camps/polyana-1389-room.jpg",
+        "/images/camps/polyana-restaurant.jpg",
+        "/images/camps/polyana-ski-race.jpg",
+        "/images/camps/alpika-skier.jpg",
+        "/images/camps/laura-cross-country.jpg"
+      ],
       "registrationOpen": true,
       "contact": "+7 916 952-25-10",
       "published": true
