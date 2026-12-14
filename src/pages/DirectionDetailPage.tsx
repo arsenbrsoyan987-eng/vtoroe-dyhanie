@@ -34,7 +34,6 @@ import {
   WHY_US_BY_DIRECTION,
   directionHeroTitle,
 } from '../data/site';
-import { CLUB_WELCOME_POINTS } from '../data/site';
 import { isFilled, realValue } from '../lib/placeholder';
 import { plural } from '../lib/plural';
 import { isPastDate } from '../lib/date';
@@ -105,11 +104,18 @@ export default function DirectionDetailPage() {
 
   /* ───────────── Hero ───────────── */
   // Нули на витрине читаются как «школа не работает», поэтому вместо пустых
-  // счётиков показываем то, что верно всегда.
+  // счётиков показываем то, что верно всегда. Лыжное направление набирает
+  // курс начинающих — это единственное, что можно сказать без чисел.
+  const isSki = direction.id === 'ski';
   const heroStats = [
     {
-      value: upcomingCount > 0 ? String(upcomingCount) : '2 волны',
-      label: upcomingCount > 0 ? plural(upcomingCount, 'программа', 'программы', 'программ') + ' в наборе' : 'набора в сезон',
+      value: upcomingCount > 0 ? String(upcomingCount) : 'Набор',
+      label:
+        upcomingCount > 0
+          ? plural(upcomingCount, 'программа', 'программы', 'программ') + ' в наборе'
+          : isSki
+            ? 'курс начинающих лыжников'
+            : 'набора в сезон',
     },
     {
       value: String(dirTrainers.length),
@@ -118,7 +124,6 @@ export default function DirectionDetailPage() {
           ? plural(dirTrainers.length, 'тренер', 'тренера', 'тренеров') + ' направления'
           : 'тренера в команде',
     },
-    { value: `+${CLUB_WELCOME_POINTS}`, label: 'баллов после регистрации' },
   ];
 
   return (
@@ -167,7 +172,7 @@ export default function DirectionDetailPage() {
             </a>
           </div>
 
-          <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-7 border-t border-white/15 pt-8 sm:grid-cols-3">
+          <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-7 border-t border-white/15 pt-8">
             {heroStats.map((s) => (
               <div key={s.label}>
                 <dt className="sr-only">{s.label}</dt>

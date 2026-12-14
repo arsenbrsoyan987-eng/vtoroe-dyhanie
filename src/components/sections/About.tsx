@@ -1,10 +1,13 @@
-import { Check } from 'lucide-react';
 import { useDirections } from '../../store/directionsStore';
 import { useTrainers } from '../../store/trainersStore';
 import { useSetting } from '../../store/settingsStore';
 
 /**
- * Миссия школы — крупный типографический блок с фото и честными цифрами.
+ * Блок «О школе» на главной.
+ *
+ * Миссия и ценность вынесены крупным акцентным блоком сразу после текста:
+ * это то, ради чего существует школа, и владелец просил поставить их
+ * на видное место. Приоритеты ушли ниже философии — отдельным блоком.
  *
  * В статистике только то, что видно в админке: направления и тренеры.
  * Придуманные «500+ учеников» на незаполненном сайте читаются как обман.
@@ -17,20 +20,7 @@ export default function About() {
   const aboutSubtitle = useSetting('aboutSubtitle');
   const aboutText1 = useSetting('aboutText1');
   const aboutText2 = useSetting('aboutText2');
-  const aboutText3 = useSetting('aboutText3');
   const aboutImage = useSetting('aboutImage');
-
-  /**
-   * Приоритеты школы: первая строка настройки — подпись, остальные — пункты.
-   * Если администратор вписал всё в одну строку, показываем её как абзац,
-   * чтобы блок не остался пустым.
-   */
-  const priorities = aboutText3
-    .split('\n')
-    .map((line) => line.trim())
-    .filter(Boolean);
-  const prioritiesTitle = priorities[0] ?? '';
-  const priorityItems = priorities.slice(1);
 
   /** Пустая строка в настройке = новый абзац: один <p> на весь текст читается стеной */
   const aboutParagraphs = aboutText1
@@ -38,18 +28,37 @@ export default function About() {
     .map((block) => block.trim())
     .filter(Boolean);
 
+  /**
+   * «Ценность… Миссия…» — два разных утверждения в одном поле настройки.
+   * Разделяем их, чтобы миссия читалась отдельной строкой, а не хвостом абзаца.
+   * Если администратор перепишет текст одним куском — покажем его целиком.
+   */
+  const missionStart = aboutText2.search(/Миссия школы/i);
+  const valueText = missionStart > 0 ? aboutText2.slice(0, missionStart).trim() : aboutText2.trim();
+  const missionText = missionStart > 0 ? aboutText2.slice(missionStart).trim() : '';
+
   const stats = [
     { value: String(directions.length), label: 'Виды' },
     { value: String(trainers.length), label: 'Тренера в команде' },
     { value: city, label: 'Город' },
   ];
 
+  // Заглушка about.svg — тёмный градиент без картинки: на её месте остаётся
+  // пустой прямоугольник. Показываем фото только когда владелец загрузил своё.
+  const hasPhoto = Boolean(aboutImage) && !aboutImage.endsWith('/about.svg');
+
   return (
     <section className="border-b border-line bg-paper py-20 lg:py-28">
       <div className="container-x">
-        <div className="grid gap-12 lg:grid-cols-[1.15fr_1fr] lg:items-center">
+        <div
+          className={
+            hasPhoto
+              ? 'grid gap-12 lg:grid-cols-[1.15fr_1fr] lg:items-center'
+              : 'grid gap-12'
+          }
+        >
           {/* Текст */}
-          <div>
+          <div className={hasPhoto ? '' : 'max-w-3xl'}>
             <span className="eyebrow mb-4">{aboutSubtitle}</span>
             <h2 className="display text-4xl text-ink sm:text-5xl">{aboutTitle}</h2>
             {aboutParagraphs.map((block, i) => (
@@ -62,26 +71,21 @@ export default function About() {
                 {block}
               </p>
             ))}
-            <p className="mt-4 text-base leading-relaxed text-graphite">{aboutText2}</p>
 
-            {priorities.length > 0 &&
-              (priorityItems.length > 0 ? (
-                <div className="mt-6">
-                  <div className="display text-lg text-ink">{prioritiesTitle}</div>
-                  <ul className="mt-3 space-y-2.5">
-                    {priorityItems.map((item) => (
-                      <li key={item} className="flex items-start gap-3">
-                        <div className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand/10">
-                          <Check className="h-3 w-3 text-brand" />
-                        </div>
-                        <span className="text-sm text-ink sm:text-base">{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ) : (
-                <p className="mt-6 text-base leading-relaxed text-graphite">{prioritiesTitle}</p>
-              ))}
+            {/* Миссия и ценность — смысловой центр блока */}
+            <div className="mt-10 rounded-2xl bg-mist p-7 sm:p-9">
+              <span className="eyebrow mb-4">Ценность и миссия</span>
+              {valueText && (
+                <p className="display text-xl leading-snug text-ink sm:text-2xl">
+                  {valueText}
+                </p>
+              )}
+              {missionText && (
+                <p className="mt-5 border-l-2 border-brand pl-5 text-base leading-relaxed text-ink/80 sm:text-lg">
+                  {missionText}
+                </p>
+              )}
+            </div>
 
             <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line pt-8 sm:grid-cols-3">
               {stats.map((stat) => (
@@ -97,22 +101,18 @@ export default function About() {
           </div>
 
           {/* Фото */}
-          <div className="relative">
-            <div className="aspect-[4/5] overflow-hidden rounded-3xl bg-mist">
-              <img
-                src={aboutImage}
-                alt="Атмосфера школы"
-                className="h-full w-full object-cover"
-                loading="lazy"
-                onError={(e) => {
-                  const img = e.currentTarget;
-                  if (img.dataset.fallback) return;
-                  img.dataset.fallback = '1';
-                  img.src = '/images/about.svg';
-                }}
-              />
+          {hasPhoto && (
+            <div className="relative">
+              <div className="aspect-[4/5] overflow-hidden rounded-3xl bg-mist">
+                <img
+                  src={aboutImage}
+                  alt="Атмосфера школы"
+                  className="h-full w-full object-cover"
+                  loading="lazy"
+                />
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
     </section>

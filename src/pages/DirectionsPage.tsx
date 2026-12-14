@@ -77,7 +77,9 @@ export default function DirectionsPage() {
                       <span className="text-[0.7rem] uppercase tracking-[0.1em] text-graphite">
                         {count > 0
                           ? countNoun(count, 'тренировка', 'тренировки', 'тренировок')
-                          : 'набор волнами'}
+                          : dir.id === 'ski'
+                            ? 'набор на курс начинающих'
+                            : 'набор в сезон'}
                       </span>
                       <ArrowRight className="h-4 w-4 text-brand transition-transform group-hover:translate-x-1" />
                     </div>
