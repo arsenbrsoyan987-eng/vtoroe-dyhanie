@@ -38,7 +38,7 @@ type FormState = typeof EMPTY_FORM;
 /** Подсказки по блокам: ключ → подпись в select */
 const CATEGORY_HINTS: Record<string, string> = {
   group: 'Групповые тренировки',
-  personal: 'Индивидуальные тренировки',
+  personal: 'Персональное сопровождение',
 };
 
 /** Порядок блоков на витрине — тот же, что в компоненте Pricing */
