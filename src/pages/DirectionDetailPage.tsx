@@ -287,6 +287,18 @@ export default function DirectionDetailPage() {
             </ul>
           )}
 
+          {/*
+            Зимних площадок всегда не хватает под конкретный график:
+            даём выход на тренера, а не оставляем человека без варианта.
+          */}
+          {isSki && (
+            <p className="mt-6 max-w-3xl rounded-2xl border border-white/15 bg-white/5 p-6 text-sm leading-relaxed text-white/70">
+              Если ни одна из указанных локаций вам не подходит, вы можете
+              созвониться с тренером и договориться лично о месте и времени
+              проведения персональной тренировки.
+            </p>
+          )}
+
           {isSki ? null : dirRoutes.length > 0 ? (
             <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {dirRoutes.map((r) => (
