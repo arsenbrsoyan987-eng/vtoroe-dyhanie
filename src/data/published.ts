@@ -20,6 +20,7 @@ import type {
 export interface PublishedData {
   updatedAt: string;
   trainers: Trainer[];
+  /** Поля добавляются в тип позже, чем появляются в JSON — JSON шире типа */
   trainings: Training[];
   events: Event[];
   news: NewsItem[];
@@ -28,7 +29,7 @@ export interface PublishedData {
   camps?: Camp[];
 }
 
-export const published = publishedJson as PublishedData;
+export const published = publishedJson as unknown as PublishedData;
 
 /** Опубликованные записи непусты — тогда они важнее демо-данных из data/*.ts */
 export function publishedOr<T>(key: keyof Omit<PublishedData, 'updatedAt'>, fallback: T[]): T[] {
