@@ -102,7 +102,7 @@ export default function DirectionDetailPage() {
 
   const slogan = DIRECTION_SLOGAN[direction.id] ?? direction.description;
   const seo = DIRECTION_SEO_TEXT[direction.id];
-  const faq = DIRECTION_FAQ.common;
+  const faq = DIRECTION_FAQ[direction.id] ?? DIRECTION_FAQ.common;
 
   /* ───────────── Hero ───────────── */
   // Нули на витрине читаются как «школа не работает», поэтому вместо пустых
