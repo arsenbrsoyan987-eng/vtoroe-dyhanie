@@ -10,14 +10,12 @@ import { countNoun } from '../../lib/plural';
 import { Flame, Gift, History, Hourglass, Sparkles, Trophy } from 'lucide-react';
 
 const KIND_STYLE: Record<string, string> = {
-  welcome: 'bg-brand/10 text-brand',
   training: 'bg-emerald-500/10 text-emerald-700',
   camp: 'bg-navy/10 text-navy',
   race: 'bg-amber-500/10 text-amber-700',
 };
 
 const KIND_LABEL: Record<string, string> = {
-  welcome: 'Приветствие',
   training: 'Тренировка',
   camp: 'Сбор',
   race: 'Гонка',
@@ -159,7 +157,7 @@ export default function AthleteLoyalty() {
       <div className="grid gap-5 lg:grid-cols-[1.5fr_1fr]">
         <Panel padded={false}>
           <div className="p-5 pb-3 sm:p-6 sm:pb-3">
-            <PanelTitle hint="Каждое начисление сгорает через 12 месяцев, приветственные — через 60 дней.">
+            <PanelTitle hint="Каждое начисление сгорает через 12 месяцев.">
               История начислений
             </PanelTitle>
           </div>

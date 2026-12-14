@@ -15,8 +15,7 @@ import {
   SKI_PERSONAL_INCLUDED,
   SKI_PERSONAL_PLANS,
 } from '../../data/ski-pricing';
-import { CLUB_WELCOME_POINTS } from '../../data/site';
-import { countNoun } from '../../lib/plural';
+
 
 /**
  * Блок «Цены» для страницы «Лыжные гонки».
@@ -65,8 +64,8 @@ export default function SkiPricing() {
               </p>
               <p className="display mt-2 text-4xl text-ink">1 900 ₽</p>
               <p className="mt-3 text-sm leading-relaxed text-graphite">
-                Первая тренировка обойдётся в 400 ₽: при регистрации на сайте
-                на внутренний баланс возвращается {CLUB_WELCOME_POINTS} бонусов.
+                Разовая тренировка в группе — можно прийти и попробовать
+                без абонемента.
               </p>
             </div>
 
@@ -123,10 +122,8 @@ export default function SkiPricing() {
             <p className="flex items-start gap-3 text-sm leading-relaxed text-graphite">
               <Gift className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
               <span>
-                С любой тренировки — разовой, групповой или индивидуальной —
-                на внутренний баланс атлета возвращается{' '}
-                {countNoun(CLUB_WELCOME_POINTS, 'бонус', 'бонуса', 'бонусов')}.
-                Один бонус равен одному рублю и используется на тренировках и сборах.
+                За каждую тренировку начисляются баллы школы — 1 балл равен
+                одному рублю и используется на тренировках и сборах.
               </span>
             </p>
             <a

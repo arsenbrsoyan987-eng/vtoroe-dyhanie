@@ -1,4 +1,4 @@
-import { CLUB_EARN, CLUB_TIERS, CLUB_WELCOME_POINTS } from '../data/site';
+import { CLUB_EARN, CLUB_TIERS } from '../data/site';
 import type { PersonalResult, TrainingRegistration } from '../store/database';
 import type { Training } from '../types';
 
@@ -12,7 +12,7 @@ export interface LoyaltyEntry {
   date: string;
   title: string;
   points: number;
-  kind: 'welcome' | 'training' | 'camp' | 'race';
+  kind: 'training' | 'camp' | 'race';
   /** Тренировка, за которую начислены баллы — для перехода в карточку */
   trainingId?: string;
   /** Дата сгорания, YYYY-MM-DD; пусто — срок не ограничен */
@@ -65,17 +65,12 @@ function tierThreshold(requirement: string): number {
   return match ? Number(match[1]) : 0;
 }
 
-/** Приветственные баллы живут 60 дней, остальные — 12 месяцев */
-const WELCOME_TTL_DAYS = 60;
+/** Баллы живут 12 месяцев с момента начисления */
 const POINTS_TTL_MONTHS = 12;
 
-function expiresAfter(iso: string, kind: LoyaltyEntry['kind']): string {
+function expiresAfter(iso: string): string {
   const date = new Date(`${iso}T12:00:00`);
-  if (kind === 'welcome') {
-    date.setDate(date.getDate() + WELCOME_TTL_DAYS);
-  } else {
-    date.setMonth(date.getMonth() + POINTS_TTL_MONTHS);
-  }
+  date.setMonth(date.getMonth() + POINTS_TTL_MONTHS);
   return toISO(date);
 }
 
@@ -112,20 +107,7 @@ export function loyaltySummary(
         points,
         kind,
         ...(training ? { trainingId: training.id } : {}),
-        expiresOn: expiresAfter(date, kind),
-      });
-    }
-
-    // Приветственные баллы начисляются один раз — в день регистрации
-    if (attended.length > 0) {
-      const first = [...attended].sort((a, b) => a.registeredAt.localeCompare(b.registeredAt))[0];
-      entries.push({
-        id: 'welcome',
-        date: first.registeredAt,
-        title: 'Приветственные баллы',
-        points: CLUB_WELCOME_POINTS,
-        kind: 'welcome',
-        expiresOn: expiresAfter(first.registeredAt, 'welcome'),
+        expiresOn: expiresAfter(date),
       });
     }
   }

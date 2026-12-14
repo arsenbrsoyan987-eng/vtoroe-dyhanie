@@ -1,12 +1,11 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Coins, Gift, Percent, Sparkles } from 'lucide-react';
+import { ArrowRight, Gift, Percent, Sparkles } from 'lucide-react';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import FaqAccordion from '../components/ui/FaqAccordion';
 import LeadForm from '../components/ui/LeadForm';
 import {
   CLUB_EARN,
   CLUB_TIERS,
-  CLUB_WELCOME_POINTS,
   LOYALTY_FAQ,
   LOYALTY_SPEND_STEPS,
   LOYALTY_STEPS,
@@ -42,17 +41,6 @@ export default function LoyaltyPage() {
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-4">
-            <div className="flex items-center gap-4 rounded-2xl bg-brand px-6 py-5">
-              <Coins className="h-8 w-8 text-white" />
-              <div>
-                <div className="display text-3xl text-white">
-                  +{CLUB_WELCOME_POINTS.toLocaleString('ru-RU')}
-                </div>
-                <div className="text-[0.68rem] uppercase tracking-[0.12em] text-white/80">
-                  приветственных баллов
-                </div>
-              </div>
-            </div>
             <Link
               to="/cabinet"
               className="group inline-flex items-center gap-2 rounded-full border border-white/35 px-6 py-3.5 text-xs font-bold uppercase tracking-[0.1em] text-white hover:bg-white hover:text-ink"
@@ -195,8 +183,8 @@ export default function LoyaltyPage() {
                 столько же рублей на следующую программу.
               </p>
               <p className="mt-3 max-w-lg text-sm leading-relaxed text-graphite">
-                Баллы живут 12 месяцев с момента начисления, приветственные — 60 дней.
-                При оплате первыми списываются те, что сгорят раньше.
+                Баллы живут 12 месяцев с момента начисления. При оплате первыми
+                списываются те, что сгорят раньше.
               </p>
             </div>
 
@@ -253,7 +241,7 @@ export default function LoyaltyPage() {
             <LeadForm
               source="loyalty"
               title="Хотите начать копить баллы?"
-              subtitle="Оставьте контакты — поможем выбрать первую программу, баллы начислятся сразу после регистрации."
+              subtitle="Оставьте контакты — поможем выбрать первую программу и расскажем, как копить баллы."
               cta="Оставить заявку"
             />
           </div>

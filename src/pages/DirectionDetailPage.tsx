@@ -34,6 +34,7 @@ import {
   WHY_US_BY_DIRECTION,
   directionHeroTitle,
 } from '../data/site';
+import { zones } from '../data/zones';
 import { isFilled, realValue } from '../lib/placeholder';
 import { plural } from '../lib/plural';
 import { isPastDate } from '../lib/date';
@@ -97,6 +98,7 @@ export default function DirectionDetailPage() {
     .slice(0, 3);
 
   const dirRoutes = routes.filter((r) => r.type === direction.id).slice(0, 4);
+  const skiZones = zones.filter((z) => z.ski);
 
   const slogan = DIRECTION_SLOGAN[direction.id] ?? direction.description;
   const seo = DIRECTION_SEO_TEXT[direction.id];
@@ -252,7 +254,40 @@ export default function DirectionDetailPage() {
               {addressNote}
             </p>
 
-          {dirRoutes.length > 0 ? (
+          {/*
+            Лыжным гонкам маршруты школы не подходят: там показываем площадки,
+            где зимой проходят занятия, а не дистанции бега и вело.
+          */}
+          {isSki && skiZones.length > 0 && (
+            <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+              {skiZones.map((z) => (
+                <li
+                  key={z.id}
+                  className="flex gap-4 rounded-2xl bg-white/5 p-5 ring-1 ring-white/10"
+                >
+                  <div className="h-20 w-24 shrink-0 overflow-hidden rounded-xl bg-white/10">
+                    <img
+                      src={z.photo}
+                      alt={z.title}
+                      className="h-full w-full object-cover"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="text-sm font-bold leading-snug text-white">{z.title}</h3>
+                    <p className="mt-1.5 text-[0.72rem] leading-relaxed text-white/60">
+                      {z.description}
+                    </p>
+                    <p className="mt-2 text-[0.68rem] uppercase tracking-[0.1em] text-white/45">
+                      {z.address}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {isSki ? null : dirRoutes.length > 0 ? (
             <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {dirRoutes.map((r) => (
                 <li key={r.id} className="rounded-2xl bg-white/5 p-5 ring-1 ring-white/10">

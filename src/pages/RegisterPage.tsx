@@ -5,7 +5,6 @@ import { useToast } from '../context/ToastContext';
 import OAuthButtons from '../components/ui/OAuthButtons';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import { passwordIssues } from '../lib/crypto';
-import { CLUB_WELCOME_POINTS } from '../data/site';
 import { Check } from 'lucide-react';
 
 const emptyForm = {
@@ -90,7 +89,6 @@ export default function RegisterPage() {
 
               <ul className="mt-7 space-y-3">
                 {[
-                  `+${CLUB_WELCOME_POINTS} приветственных баллов`,
                   'Запись и отмена — в один клик',
                   'Напоминания о тренировках',
                 ].map((item) => (

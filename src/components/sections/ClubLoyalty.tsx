@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Coins } from 'lucide-react';
-import { CLUB_EARN, CLUB_TIERS, CLUB_WELCOME_POINTS } from '../../data/site';
+import { ArrowRight } from 'lucide-react';
+import { CLUB_EARN, CLUB_TIERS } from '../../data/site';
 
 /**
- * Школа лояльности: приветственные баллы, начисления и статусы.
+ * Школа лояльности: начисления и статусы.
  *
  * Блок сделан тёмным — он должен читаться как «внутренняя кухня» школы
  * и контрастировать со светлой витриной вокруг.
@@ -15,7 +15,7 @@ export default function ClubLoyalty() {
     <section className="bg-navy py-20 text-paper lg:py-28">
       <div className="container-x">
         <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-start">
-          {/* Заголовок + приветственные баллы */}
+          {/* Заголовок */}
           <div>
             <h2 className="display text-4xl sm:text-5xl">
               Школа и команда Второе Дыхание
@@ -24,20 +24,6 @@ export default function ClubLoyalty() {
               Баллы приходят за каждое занятие и событие, а списать их можно до 100%
               стоимости абонемента или мерча. 1 балл = 1 ₽.
             </p>
-
-            <div className="mt-8 flex items-center gap-5 rounded-2xl border border-white/10 bg-white/5 p-5">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-brand">
-                <Coins className="h-7 w-7 text-white" />
-              </div>
-              <div>
-                <div className="display text-3xl">
-                  +{CLUB_WELCOME_POINTS.toLocaleString('ru-RU')}
-                </div>
-                <div className="text-xs uppercase tracking-[0.14em] text-white/55">
-                  баллов сразу после регистрации
-                </div>
-              </div>
-            </div>
 
             <Link
               to="/loyalty"

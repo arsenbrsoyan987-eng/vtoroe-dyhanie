@@ -20,9 +20,49 @@ export interface Zone {
   address: string;
   meetingPoint: string;
   photo: string;
+  /** Площадка зимних групп лыжного направления */
+  ski?: boolean;
 }
 
 export const zones: Zone[] = [
+  {
+    /**
+     * База зимних групп. Список закрыт: в «Локациях» направления показываем
+     * только площадки, где реально тренируемся этой зимой.
+     */
+    id: 'lazutinka',
+    title: 'Одинцово-Лазутинка',
+    lat: 55.690655,
+    lng: 37.250219,
+    metro: 'D1 ст. Одинцово; D4 ст. Сетунь',
+    metroLine: 'МЦД-1; МЦД-4',
+    lineColor: 'mc',
+    activities: ['Беговые лыжи', 'Лыжная имитация'],
+    description: 'Лыжная база парка им. Ларисы Лазутиной: освещённая трасса, раздевалка и прокат.',
+    address: 'г. Одинцово, Манжосовская ул., 1',
+    meetingPoint: 'г. Одинцово, Манжосовская ул., 1 — у входа в парк',
+    photo: '/images/zones/odintsovo-park.png',
+    ski: true,
+  },
+  {
+    /**
+     * Зимняя площадка. Точное место встречи уточняется в расписании,
+     * здесь — общая привязка к трассе.
+     */
+    id: 'mytishchi-ski',
+    title: 'Мытищи, Пироговский лесопарк',
+    lat: 55.9225,
+    lng: 37.7425,
+    metro: 'ст. Пироговская; Ярославское направление',
+    metroLine: 'Ярославское направление',
+    lineColor: 'none',
+    activities: ['Беговые лыжи', 'Лыжная имитация'],
+    description: 'Ровная освещённая трасса по дорожкам парка, есть прокат.',
+    address: 'г. Мытищи, Пироговский лесопарк',
+    meetingPoint: 'г. Мытищи, Пироговский лесопарк — у проката',
+    photo: '/images/zones/romashkovsky-forest.png',
+    ski: true,
+  },
   {
     id: 'aleshkinsky-forest',
     title: 'Алёшкинский лес',
@@ -81,7 +121,7 @@ export const zones: Zone[] = [
   },
   {
     id: 'krasnogorsk-zorkiy',
-    title: 'Красногорск, Стадион Зоркий',
+    title: 'Красногорск, лыжная трасса Речная',
     lat: 55.82869,
     lng: 37.328249,
     metro: 'м. Митино; м. Пятницкое шоссе; м. Волоколамская',
@@ -92,6 +132,7 @@ export const zones: Zone[] = [
     address: 'г. Красногорск, ул. Речная, 37, у входа в пункт проката',
     meetingPoint: 'г. Красногорск, ул. Речная, 37, у входа в пункт проката',
     photo: '/images/zones/krasnogorsk-zorkiy.png',
+    ski: true,
   },
   {
     id: 'krylatskoe',
@@ -109,7 +150,7 @@ export const zones: Zone[] = [
   },
   {
     id: 'luzhniki',
-    title: 'Лужники',
+    title: 'Стадион Лужники',
     lat: 55.716109,
     lng: 37.568695,
     metro: 'м. Воробьёвы горы',
@@ -120,6 +161,7 @@ export const zones: Zone[] = [
     address: 'Лужнецкая наб., 24, стр. 4 (у Аквакомплекса)',
     meetingPoint: 'Лужнецкая наб., 24, стр. 4 (у Аквакомплекса)',
     photo: '/images/zones/luzhniki.jpg',
+    ski: true,
   },
   {
     id: 'meshchersky-park',
@@ -134,6 +176,7 @@ export const zones: Zone[] = [
     address: 'Новомещерский проезд, 15',
     meetingPoint: 'Новомещерский проезд, 15',
     photo: '/images/zones/meshchersky-park.png',
+    ski: true,
   },
   {
     id: 'park-pobedy',
