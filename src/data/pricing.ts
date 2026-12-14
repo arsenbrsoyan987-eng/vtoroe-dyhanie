@@ -41,7 +41,7 @@ export const pricingSeed: PricingItem[] = [
     points: [
       'Старт — 13 января 2027',
       '8 тренировок за 2 недели',
-      'Группа до 10 человек',
+      'Группа до 4 человек',
     ],
     badge: 'Старт 13 января',
     highlight: true,
