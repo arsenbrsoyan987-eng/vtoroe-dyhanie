@@ -157,13 +157,22 @@ export default function CampDetailPage() {
             {gallery.length > 1 && (
               <div className="mt-10">
                 <h2 className="display mb-4 text-2xl text-ink">Фотографии</h2>
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   {gallery.map((src, index) => (
-                    <div key={`${src}-${index}`} className="overflow-hidden rounded-xl bg-mist">
+                    <div
+                      key={`${src}-${index}`}
+                      className={
+                        index === 0 ? 'overflow-hidden rounded-xl bg-mist sm:col-span-2' : 'overflow-hidden rounded-xl bg-mist'
+                      }
+                    >
                       <img
                         src={src}
                         alt={`${camp.name} — фото ${index + 1}`}
-                        className="aspect-[4/3] w-full object-cover"
+                        className={
+                          index === 0
+                            ? 'aspect-[16/9] w-full object-cover'
+                            : 'aspect-[4/3] w-full object-cover'
+                        }
                         loading="lazy"
                       />
                     </div>
