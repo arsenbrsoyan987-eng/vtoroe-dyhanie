@@ -245,10 +245,10 @@ export default function ZonesPage() {
             выбрать тренера на сайте и записаться к нему лично либо оставить заявку у администратора.
           </p>
           <Link
-            to="/register"
+            to="/trainers"
             className="mt-5 inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-bold uppercase tracking-wide text-white transition-all hover:bg-brand-dark active:scale-95"
           >
-            Оставить заявку
+            Выбрать тренера
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

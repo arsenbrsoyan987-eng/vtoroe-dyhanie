@@ -23,7 +23,7 @@ const paths = [
   ['redirect /schedule → /schedule/', '/schedule'],
   ['spa /schedule/', '/schedule/'],
   ['spa /trainers/trainer-2/', '/trainers/trainer-2/'],
-  ['spa /cabinet/', '/cabinet/'],
+  ['spa /zones/', '/zones/'],
   [`assets/${js}`, `/assets/${js}`],
   [`assets/${css}`, `/assets/${css}`],
   ['images/hero.svg', '/images/hero.svg'],

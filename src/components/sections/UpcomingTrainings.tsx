@@ -1,9 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, CalendarDays, Clock, MapPin, Users } from 'lucide-react';
 import { useTrainings } from '../../store/trainingsStore';
-import { useTrainers } from '../../store/trainersStore';
-import { useAuth } from '../../context/AuthContext';
-import { freeSpots } from '../../lib/access';
 import { isPastDate } from '../../lib/date';
 import { displayValue } from '../../lib/placeholder';
 import Button from '../ui/Button';
@@ -16,8 +13,6 @@ import Button from '../ui/Button';
  */
 export default function UpcomingTrainings() {
   const trainings = useTrainings();
-  const trainers = useTrainers();
-  const { registrations } = useAuth();
 
   const upcoming = [...trainings]
     .filter((t) => !isPastDate(t.date))
@@ -50,7 +45,6 @@ export default function UpcomingTrainings() {
 
         <ul className="grid gap-4 sm:grid-cols-2">
           {upcoming.map((t) => {
-            const left = freeSpots(t, registrations, trainers);
             const individual = t.format === 'individual';
             const [year, , day] = t.date.split('-');
             const monthShort = new Date(`${t.date}T12:00:00`).toLocaleDateString('ru-RU', {
@@ -100,11 +94,11 @@ export default function UpcomingTrainings() {
                     </p>
                     <p className="flex items-center gap-2">
                       <Users className="h-3.5 w-3.5 shrink-0 text-brand" />
-                      {left > 0
-                        ? individual
-                          ? 'Есть свободные тренеры'
-                          : `${left} свобод. мест`
-                        : 'Мест нет — лист ожидания'}
+                      {individual
+                        ? 'Только вы и тренер'
+                        : t.spotsAvailable > 0
+                          ? `${t.spotsAvailable} мест в группе`
+                          : 'Мест нет — лист ожидания'}
                     </p>
                   </div>
 
@@ -113,7 +107,7 @@ export default function UpcomingTrainings() {
                     className="group mt-4 inline-flex items-center gap-2 text-[0.72rem] font-bold uppercase tracking-[0.12em] text-ink hover:text-brand"
                   >
                     <CalendarDays className="h-3.5 w-3.5 text-brand" />
-                    {individual ? 'Выбрать тренера' : left > 0 ? 'Оставить заявку' : 'В лист ожидания'}
+                    {individual ? 'Выбрать тренера' : t.spotsAvailable > 0 ? 'Оставить заявку' : 'В лист ожидания'}
                     <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                   </Link>
                 </div>

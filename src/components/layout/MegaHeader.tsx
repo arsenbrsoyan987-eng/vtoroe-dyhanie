@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { useAuth } from '../../context/AuthContext';
 import { useSetting, useSettingList } from '../../store/settingsStore';
 import { useSections } from '../../store/sectionsStore';
 import { telHref } from '../../data/club';
@@ -27,7 +26,6 @@ export default function MegaHeader() {
   const socialMax = useSetting('socialMax');
   const city = useSetting('city');
   const sections = useSections();
-  const { currentUser } = useAuth();
 
   // Раздел из базы с тем же названием, что и пункт меню, — дубль:
   // «О школе» уже есть в группе «О нас», второй такой же пункт в конце
@@ -172,14 +170,7 @@ export default function MegaHeader() {
             </a>
           )}
 
-          {/* Кнопку «Кабинет» убрали с витрины по решению школы: вход остался
-              по ссылке «Личный кабинет» в футере и по адресу /cabinet */}
-          {!currentUser && (
-            <Button to="/login" variant="outline" size="sm" className="hidden md:inline-flex border-ink text-ink hover:bg-ink hover:text-white">
-              Войти
-            </Button>
-          )}
-
+          {/* Кабинетов на сайте нет: единственный путь посетителя — заявка */}
           <Button to="/trainers" variant="primary" size="sm" className="rounded-full">
             Выбрать тренера
           </Button>

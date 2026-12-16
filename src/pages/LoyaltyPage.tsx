@@ -41,13 +41,13 @@ export default function LoyaltyPage() {
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-4">
-            <Link
-              to="/cabinet"
+            <a
+              href="#lead-form"
               className="group inline-flex items-center gap-2 rounded-full border border-white/35 px-6 py-3.5 text-xs font-bold uppercase tracking-[0.1em] text-white hover:bg-white hover:text-ink"
             >
-              Открыть кабинет
+              Вступить в программу
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Link>
+            </a>
           </div>
         </div>
       </section>
@@ -79,7 +79,7 @@ export default function LoyaltyPage() {
             <h2 className="display text-4xl text-ink sm:text-5xl">За что дают баллы</h2>
             <p className="mt-4 max-w-lg text-base leading-relaxed text-graphite">
               Баллы приходят после занятия, на котором тренер отметил посещение.
-              Смотреть баланс и историю начислений можно в личном кабинете.
+              Баланс и историю начислений присылаем по запросу — напишите или позвоните.
             </p>
 
             <ul className="mt-8 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-paper">
@@ -239,6 +239,7 @@ export default function LoyaltyPage() {
         <div className="container-x max-w-2xl">
           <div className="rounded-2xl bg-paper p-6 shadow-card sm:p-8">
             <LeadForm
+              id="lead-form"
               source="loyalty"
               title="Хотите начать копить баллы?"
               subtitle="Оставьте контакты — поможем выбрать первую программу и расскажем, как копить баллы."

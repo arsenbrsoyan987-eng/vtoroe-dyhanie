@@ -59,7 +59,7 @@ export default function Trainers() {
 
         {featured.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-line bg-mist p-10 text-center text-sm text-graphite">
-            Карточки тренеров заполняются в личном кабинете — сразу после этого
+            Карточки тренеров заполняет школа — сразу после этого
             они появятся здесь.
           </div>
         ) : (

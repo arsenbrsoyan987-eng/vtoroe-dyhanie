@@ -44,6 +44,8 @@ jobs:
         run: |
           echo "VITE_SUPABASE_URL=${{ secrets.VITE_SUPABASE_URL }}" >> .env.production
           echo "VITE_SUPABASE_ANON_KEY=${{ secrets.VITE_SUPABASE_ANON_KEY }}" >> .env.production
+          # Ключ Web3Forms: без него заявки уходят резервным каналом FormSubmit
+          echo "VITE_WEB3FORMS_KEY=${{ secrets.VITE_WEB3FORMS_KEY }}" >> .env.production
 
       # Chrome нужен скрипту пререндера, чтобы отрисовать страницы в HTML
       - name: Setup Chrome

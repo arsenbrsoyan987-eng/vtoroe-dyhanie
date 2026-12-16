@@ -1,11 +1,13 @@
 /**
  * Быстрые заявки (leads): записаться на тренировку без аккаунта.
  *
- * Гость вводит имя и телефон (опционально email и сообщение),
- * заявка падает в таблицу public.leads, а тренер видит её в админке.
+ * Гость вводит имя и телефон (опционально email и сообщение), заявка падает
+ * в таблицу public.leads и дублируется письмом на почту школы: кабинетов на
+ * сайте нет, поэтому письмо — основной канал, где заявку увидят.
  */
 import { useSyncExternalStore } from 'react';
 import { supabase } from '../lib/supabase';
+import { notifyLeadByEmail } from '../lib/notifyLead';
 import { normalizePhone, phoneIssue } from './database';
 
 export interface Lead {
@@ -102,6 +104,8 @@ export const leadsStore = {
     phone: string;
     email?: string;
     trainingId?: string;
+    /** Название тренировки: в письме id ничего не говорит тренеру */
+    trainingName?: string;
     source?: string;
     message?: string;
   }): Promise<{ ok: true } | { ok: false; error: string }> => {
@@ -119,6 +123,19 @@ export const leadsStore = {
       message: input.message?.trim().slice(0, 1000) ?? '',
     });
     if (error) return { ok: false, error: 'Не удалось отправить заявку — попробуйте позвонить нам' };
+
+    // Письмо шлём после записи в базу и не ждём его: посетитель не должен
+    // смотреть на «Отправка…», пока отвечает почтовый сервис.
+    void notifyLeadByEmail({
+      name,
+      phone,
+      email: input.email,
+      message: input.message,
+      source: input.source,
+      trainingId: input.trainingId,
+      trainingName: input.trainingName,
+    }).catch(() => {});
+
     // Список читает только администратор: у гостя перечитка не выйдет,
     // и это не ошибка — заявку мы уже записали.
     await reloadLeads().catch(() => {});

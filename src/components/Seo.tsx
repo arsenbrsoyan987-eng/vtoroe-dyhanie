@@ -12,12 +12,7 @@ import { realValue } from '../lib/placeholder';
 
 /** Разделы без публичного контента — их не нужно показывать в поиске */
 function isNoindex(pathname: string) {
-  return (
-    pathname.startsWith('/cabinet') ||
-    pathname === '/login' ||
-    pathname === '/register' ||
-    /^\/events\/[^/]+\/qr$/.test(pathname)
-  );
+  return pathname.startsWith('/cabinet') || pathname === '/login' || pathname === '/register';
 }
 
 /** Карточка удалена, а адрес остался в карте сайта: показывать нечего */

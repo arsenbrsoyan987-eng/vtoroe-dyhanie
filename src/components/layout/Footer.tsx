@@ -213,12 +213,7 @@ export default function Footer() {
                 {footerText || `© ${CURRENT_YEAR} ${siteName}. Все права защищены.`}
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-4">
-              <p className="text-xs text-white/40">{addressNote}</p>
-              <Link to="/cabinet" className="text-xs text-white/50 transition-colors hover:text-white">
-                Личный кабинет
-              </Link>
-            </div>
+            <p className="text-xs text-white/40">{addressNote}</p>
           </div>
         </div>
       </div>

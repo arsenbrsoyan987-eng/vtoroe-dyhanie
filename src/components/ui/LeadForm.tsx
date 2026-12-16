@@ -1,11 +1,10 @@
 import { useState } from 'react';
 import { Check } from 'lucide-react';
 import { useToast } from '../../context/ToastContext';
-import { useAuth } from '../../context/AuthContext';
 import { leadsStore } from '../../store/leadsStore';
 
 export interface LeadFormProps {
-  /** Откуда пришла заявка: попадает в админку вместе с контактами */
+  /** Откуда пришла заявка: попадает в письмо школе вместе с контактами */
   source: string;
   title?: string;
   subtitle?: string;
@@ -17,6 +16,8 @@ export interface LeadFormProps {
   /** id тренировки или программы, к которой относится заявка */
   trainingId?: string;
   dark?: boolean;
+  /** Якорь, на который ведут кнопки «Оставить заявку» с других блоков страницы */
+  id?: string;
   className?: string;
 }
 
@@ -24,7 +25,7 @@ export interface LeadFormProps {
  * Форма быстрой заявки на светлых страницах витрины.
  *
  * Регистрация не требуется: имя и телефон достаточны, чтобы тренер
- * перезвонил. Данные идут в public.leads и становятся видны в админке.
+ * перезвонил. Заявка уходит в public.leads и дублируется письмом школе.
  */
 export default function LeadForm({
   source,
@@ -35,13 +36,13 @@ export default function LeadForm({
   options,
   trainingId,
   dark = false,
+  id,
   className = '',
 }: LeadFormProps) {
-  const { currentUser } = useAuth();
   const { toast } = useToast();
-  const [name, setName] = useState(currentUser?.name ?? '');
-  const [phone, setPhone] = useState(currentUser?.phone ?? '');
-  const [email, setEmail] = useState(currentUser?.email ?? '');
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
   const [comment, setComment] = useState('');
   const [checked, setChecked] = useState<string[]>([]);
   const [sending, setSending] = useState(false);
@@ -111,7 +112,11 @@ export default function LeadForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className={`space-y-4 ${className}`}>
+    <form
+      id={id}
+      onSubmit={handleSubmit}
+      className={`scroll-mt-28 space-y-4 ${className}`}
+    >
       <div>
         <h3 className={`display text-2xl ${dark ? 'text-white' : 'text-ink'}`}>{title}</h3>
         <p

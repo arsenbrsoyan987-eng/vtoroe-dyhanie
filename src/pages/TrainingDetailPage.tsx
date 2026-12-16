@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { useTrainings } from '../store/trainingsStore';
 import { usePhotosOf } from '../store/trainingPhotosStore';
@@ -17,7 +16,6 @@ import {
   ArrowRight,
   CalendarDays,
   Camera,
-  CheckCircle2,
   Clock,
   MapPin,
   Timer,
@@ -32,13 +30,10 @@ export default function TrainingDetailPage() {
   const photos = usePhotosOf(training?.id);
   const trainers = useTrainers();
   const directions = useDirections();
-  const { currentUser, registrations, register, cancelRegistration } = useAuth();
   const { toast } = useToast();
 
   const isIndividual = training?.format === 'individual';
-  const [pickedTrainer, setPickedTrainer] = useState('');
-  const [pickedDirection, setPickedDirection] = useState('');
-  /** Гость записывается без аккаунта — модалка заявки открывается по кнопке */
+  /** Запись идёт через заявку: тренер подтверждает её звонком */
   const [bookingOpen, setBookingOpen] = useState(false);
 
   /**
@@ -46,28 +41,13 @@ export default function TrainingDetailPage() {
    * выбирает сам. Список сокращаем до тех, кто работает по выбранному
    * направлению; если по нему нет ни одного — показываем всех.
    */
+  const [pickedDirection, setPickedDirection] = useState('');
   const availableTrainers = useMemo(() => {
     if (!isIndividual) return [];
     if (!pickedDirection) return trainers;
     const matched = trainers.filter((t) => t.directions.includes(pickedDirection));
     return matched.length > 0 ? matched : trainers;
   }, [isIndividual, pickedDirection, trainers]);
-
-  /** Тренер уже ведёт это занятие у другого спортсмена — выбрать его нельзя */
-  const busyTrainerIds = useMemo(
-    () =>
-      new Set(
-        registrations
-          .filter(
-            (r) =>
-              r.trainingId === training?.id &&
-              r.status === 'confirmed' &&
-              r.selectedTrainerId
-          )
-          .map((r) => r.selectedTrainerId as string)
-      ),
-    [registrations, training?.id]
-  );
 
   if (!training) {
     return (
@@ -83,57 +63,28 @@ export default function TrainingDetailPage() {
     );
   }
 
-  const confirmed = registrations.filter(
-    (r) => r.trainingId === training.id && r.status === 'confirmed'
-  ).length;
   const past = isPastDate(training.date);
 
   /**
-   * Ёмкость занятия: группу ограничивает capacity, индивидуальное занятие —
+   * Свободно ли место: группу ограничивает spotsAvailable, индивидуальное —
    * числом тренеров школы, ведь каждый тренер берёт одного спортсмена.
+   * Точного остатка на витрине нет: записями без аккаунта управляет тренер.
    */
-  const capacity = isIndividual ? Math.max(trainers.length, confirmed) : training.spotsAvailable;
-  const left = Math.max(0, capacity - confirmed);
+  const hasRoom = isIndividual ? trainers.length > 0 : training.spotsAvailable > 0;
+  const spotsNote = isIndividual
+    ? 'Персональный формат: тренер подтвердит время в звонке'
+    : `${training.spotsAvailable} мест в группе`;
 
-  const myReg = currentUser
-    ? registrations.find(
-        (r) => r.userId === currentUser.id &&
-          r.trainingId === training.id &&
-          r.status !== 'cancelled'
-      )
-    : undefined;
-
-  /** Already-запись на индивидуальное занятие: показываем выбор спортсмена */
-  const pickedTrainerName = trainers.find((t) => t.id === myReg?.selectedTrainerId)?.name;
-  const pickedDirectionName = directions.find((d) => d.id === myReg?.selectedDirectionId)?.name;
-
-  const handleRegister = async () => {
-    // Гость не обязан заводить аккаунт: сначала заявка, вход — второй шаг
-    if (!currentUser) {
-      setBookingOpen(true);
+  /**
+   * Запись на тренировку идёт через заявку: аккаунтов на сайте больше нет,
+   * поэтому тренер подтверждает место звонком, а не галочкой в кабинете.
+   */
+  const handleRegister = () => {
+    if (isIndividual && !pickedDirection) {
+      toast('Выберите направление — подберём тренера', 'error');
       return;
     }
-    if (isIndividual && (!pickedTrainer || !pickedDirection)) {
-      toast('Выберите тренера и направление для индивидуальной тренировки', 'error');
-      return;
-    }
-
-    // Индивидуальное занятие оформляют только с выбранными тренером и направлением
-    const choice = isIndividual ? { trainerId: pickedTrainer, directionId: pickedDirection } : undefined;
-    const status = await register(training.id, capacity, choice);
-    if (status === 'already') {
-      toast('Вы уже записаны на эту тренировку', 'info');
-    } else if (status === 'waitlist') {
-      toast('Мест нет — вы в листе ожидания', 'info');
-    } else {
-      toast('Запись подтверждена');
-    }
-  };
-
-  const handleCancel = () => {
-    if (!myReg) return;
-    cancelRegistration(myReg.id);
-    toast('Запись отменена', 'info');
+    setBookingOpen(true);
   };
 
   const selectCls =
@@ -155,11 +106,7 @@ export default function TrainingDetailPage() {
     {
       icon: Users,
       label: 'Места',
-      value: isIndividual
-        ? 'Только вы и тренер'
-        : left > 0
-          ? `Свободно ${left} из ${capacity}`
-          : 'Мест нет — лист ожидания',
+      value: isIndividual ? 'Только вы и тренер' : spotsNote,
     },
   ];
 
@@ -200,16 +147,16 @@ export default function TrainingDetailPage() {
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <span
               className={`text-[0.72rem] font-bold uppercase tracking-[0.12em] ${
-                past ? 'text-white/50' : left > 0 ? 'text-emerald-400' : 'text-brand'
+                past ? 'text-white/50' : hasRoom ? 'text-emerald-400' : 'text-brand'
               }`}
             >
               {past
                 ? 'тренировка прошла'
-                : left > 0
-                  ? isIndividual
-                    ? 'есть свободные тренеры'
-                    : `${left} свободных мест`
-                  : 'мест нет — лист ожидания'}
+                : isIndividual
+                  ? 'персональный формат'
+                  : hasRoom
+                    ? spotsNote
+                    : 'мест нет — лист ожидания'}
             </span>
           </div>
         </div>
@@ -303,33 +250,7 @@ export default function TrainingDetailPage() {
           {/* Колонка записи */}
           <aside className="lg:sticky lg:top-28">
             <div className="rounded-2xl border border-line bg-paper p-6 shadow-card">
-              {myReg ? (
-                <div>
-                  <div className="flex items-center gap-2 text-emerald-600">
-                    <CheckCircle2 className="h-5 w-5 shrink-0" />
-                    <h2 className="display text-lg">Вы записаны</h2>
-                  </div>
-                  <p className="mt-2 text-sm leading-relaxed text-graphite">
-                    {myReg.status === 'confirmed'
-                      ? 'Место закреплено за вами. Напоминание придёт в личный кабинет.'
-                      : 'Вы в листе ожидания — сообщим, если освободится место.'}
-                  </p>
-                  {pickedTrainerName && (
-                    <p className="mt-3 rounded-xl bg-mist px-3 py-2 text-xs text-graphite">
-                      Ваш тренер: <strong className="text-ink">{pickedTrainerName}</strong>
-                      {pickedDirectionName ? ` · ${pickedDirectionName}` : ''}
-                    </p>
-                  )}
-                  {!past && (
-                    <button
-                      onClick={handleCancel}
-                      className="mt-4 w-full rounded-full border border-line px-4 py-2.5 text-xs font-bold uppercase tracking-wide text-graphite transition-colors hover:border-brand hover:text-brand"
-                    >
-                      Отменить запись
-                    </button>
-                  )}
-                </div>
-              ) : past ? (
+              {past ? (
                 <div>
                   <h2 className="display text-lg text-ink">Тренировка прошла</h2>
                   <p className="mt-2 text-sm leading-relaxed text-graphite">
@@ -339,25 +260,29 @@ export default function TrainingDetailPage() {
                     К направлениям
                   </Button>
                 </div>
-              ) : isIndividual && currentUser ? (
+              ) : (
                 <div>
-                  <h2 className="display text-lg text-ink">Выберите тренера</h2>
+                  <h2 className="display text-lg text-ink">
+                    {hasRoom ? 'Оставить заявку' : 'Лист ожидания'}
+                  </h2>
                   <p className="mt-2 text-sm leading-relaxed text-graphite">
-                    Персональное занятие ведёт любой тренер направления.
+                    {isIndividual
+                      ? 'Персональное занятие ведёт любой тренер направления — укажите направление, а тренера подберём под вас.'
+                      : 'Оставьте имя и телефон: тренер перезвонит и подтвердит запись. Регистрация не нужна.'}
                   </p>
-                  <div className="mt-4 space-y-3">
-                    <div>
-                      <label htmlFor="pick-direction" className="mb-1.5 block text-[0.7rem] font-semibold uppercase tracking-[0.1em] text-graphite">
+
+                  {isIndividual && (
+                    <div className="mt-4">
+                      <label
+                        htmlFor="pick-direction"
+                        className="mb-1.5 block text-[0.7rem] font-semibold uppercase tracking-[0.1em] text-graphite"
+                      >
                         Направление
                       </label>
                       <select
                         id="pick-direction"
                         value={pickedDirection}
-                        onChange={(e) => {
-                          setPickedDirection(e.target.value);
-                          // Тренер из другого направления больше не подходит
-                          setPickedTrainer('');
-                        }}
+                        onChange={(e) => setPickedDirection(e.target.value)}
                         className={selectCls}
                       >
                         <option value="">— Выберите направление —</option>
@@ -366,54 +291,16 @@ export default function TrainingDetailPage() {
                         ))}
                       </select>
                     </div>
-                    <div>
-                      <label htmlFor="pick-trainer" className="mb-1.5 block text-[0.7rem] font-semibold uppercase tracking-[0.1em] text-graphite">
-                        Тренер
-                      </label>
-                      <select
-                        id="pick-trainer"
-                        value={pickedTrainer}
-                        onChange={(e) => setPickedTrainer(e.target.value)}
-                        className={selectCls}
-                      >
-                        <option value="">— Выберите тренера —</option>
-                        {availableTrainers.map((t) => (
-                          <option key={t.id} value={t.id} disabled={busyTrainerIds.has(t.id)}>
-                            {busyTrainerIds.has(t.id) ? `${t.name} — занят` : t.name}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  </div>
-                  {pickedDirection && availableTrainers.length === 0 && (
-                    <p className="mt-3 text-xs text-amber-600">
-                      По этому направлению пока нет свободных тренеров — выберите другое.
-                    </p>
                   )}
+
                   <Button onClick={handleRegister} variant="primary" size="sm" className="mt-4 w-full">
-                    Оставить заявку
+                    {hasRoom ? 'Оставить заявку' : 'В лист ожидания'}
                   </Button>
                   <p className="mt-3 text-center text-[0.7rem] leading-relaxed text-graphite">
-                    Запись подтвердит выбранный тренер
+                    {availableTrainers.length > 0 && isIndividual
+                      ? `Подберём тренера: ${availableTrainers.map((t) => t.name).join(', ')}`
+                      : 'Ответим в течение рабочего дня'}
                   </p>
-                </div>
-              ) : (
-                <div>
-                  <h2 className="display text-lg text-ink">
-                    {left > 0 ? 'Оставить заявку' : 'Лист ожидания'}
-                  </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-graphite">
-                    {currentUser
-                      ? 'Запись можно отменить в любой момент — место вернётся в набор.'
-                      : 'Оставьте имя и телефон: тренер перезвонит и подтвердит запись. Аккаунт не нужен.'}
-                  </p>
-                  <Button onClick={handleRegister} variant="primary" size="sm" className="mt-4 w-full">
-                    {currentUser
-                      ? left > 0
-                        ? 'Оставить заявку'
-                        : 'В лист ожидания'
-                      : 'Оставить заявку без регистрации'}
-                  </Button>
                 </div>
               )}
             </div>

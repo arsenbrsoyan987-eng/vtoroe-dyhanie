@@ -82,8 +82,8 @@ export default function NewsDetailPage() {
                 <ArrowLeft className="h-3.5 w-3.5" />
                 Все новости
               </Link>
-              <Button to="/register" variant="primary" size="sm">
-                Оставить заявку
+              <Button to="/trainers" variant="primary" size="sm">
+                Выбрать тренера
               </Button>
               <p className="mt-2 max-w-md text-xs leading-relaxed text-ink/60">
                 Если вы хотите записаться на индивидуальную или групповую тренировку, вы можете

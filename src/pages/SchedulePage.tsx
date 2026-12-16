@@ -1,11 +1,8 @@
 import { Link } from 'react-router-dom';
 import { useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight, Clock, MapPin, Users } from 'lucide-react';
-import { useAuth } from '../context/AuthContext';
 import { useTrainings } from '../store/trainingsStore';
 import { useDirections } from '../store/directionsStore';
-import { useTrainers } from '../store/trainersStore';
-import { freeSpots } from '../lib/access';
 import { MONTHS, WEEK_DAYS, formatDate, isPastDate, todayISO } from '../lib/date';
 import { displayValue, realValue } from '../lib/placeholder';
 import { countNoun } from '../lib/plural';
@@ -30,8 +27,6 @@ function DateCube({ iso }: { iso: string }) {
 export default function SchedulePage() {
   const trainings = useTrainings();
   const directions = useDirections();
-  const trainers = useTrainers();
-  const { registrations } = useAuth();
   const [view, setView] = useState<'list' | 'calendar'>('list');
   const [filterDir, setFilterDir] = useState('all');
   const [filterLevel, setFilterLevel] = useState('all');
@@ -60,10 +55,6 @@ export default function SchedulePage() {
   const list = tab === 'upcoming' ? upcoming : past;
 
   const levels = [...new Set(trainings.map((t) => t.level))];
-
-  /** Свободные места: для групповой — по ёмкости, для индивидуальной — по свободным тренерам */
-  const leftSpots = (t: (typeof trainings)[number]) =>
-    freeSpots(t, registrations, trainers);
 
   // Календарь: сетка 6 недель с понедельника
   const firstDay = new Date(month.year, month.month, 1);
@@ -192,9 +183,9 @@ export default function SchedulePage() {
                   </div>
                 ) : (
                   list.map((t) => {
-                    const left = leftSpots(t);
                     const done = isPastDate(t.date);
                     const individual = t.format === 'individual';
+                    const hasRoom = individual || t.spotsAvailable > 0;
 
                     return (
                       <article
@@ -217,16 +208,16 @@ export default function SchedulePage() {
                             </span>
                             <span
                               className={`text-[0.7rem] font-semibold ${
-                                done ? 'text-graphite' : left > 0 ? 'text-emerald-600' : 'text-brand'
+                                done ? 'text-graphite' : hasRoom ? 'text-emerald-600' : 'text-brand'
                               }`}
                             >
                               {done
                                 ? 'Завершена'
-                                : left > 0
-                                  ? individual
-                                    ? 'Есть свободные тренеры'
-                                    : `${left} свобод. мест`
-                                  : 'Мест нет'}
+                                : individual
+                                  ? 'Только вы и тренер'
+                                  : hasRoom
+                                    ? `${t.spotsAvailable} мест в группе`
+                                    : 'Мест нет — лист ожидания'}
                             </span>
                           </div>
 

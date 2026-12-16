@@ -56,8 +56,14 @@ export default function Button({
   }
 
   if (href) {
+    // Якорь внутри страницы (#lead-form) открывать в новой вкладке бессмысленно
+    const anchor = href.startsWith('#');
     return (
-      <a href={href} className={classes} target="_blank" rel="noopener noreferrer">
+      <a
+        href={href}
+        className={classes}
+        {...(anchor ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
+      >
         {children}
       </a>
     );

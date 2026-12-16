@@ -1,6 +1,4 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { leadsStore } from '../../store/leadsStore';
 import Button from './Button';
@@ -9,9 +7,8 @@ import { X } from 'lucide-react';
 /**
  * Быстрая заявка без регистрации: имя и телефон, тренер перезванивает.
  *
- * Регистрация сознательно вынесена вторым шагом — посетитель сначала
- * бронирует место, а аккаунт заводит позже, если захочет отслеживать
- * тренировки в кабинете.
+ * Кабинетов на сайте больше нет, поэтому это единственный способ записаться:
+ * заявка уходит в public.leads и дублируется письмом школе.
  */
 export default function QuickBookingModal({
   trainingId,
@@ -22,11 +19,10 @@ export default function QuickBookingModal({
   trainingName?: string;
   onClose: () => void;
 }) {
-  const { currentUser } = useAuth();
   const { toast } = useToast();
-  const [name, setName] = useState(currentUser?.name ?? '');
-  const [phone, setPhone] = useState(currentUser?.phone ?? '');
-  const [email, setEmail] = useState(currentUser?.email ?? '');
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
@@ -48,6 +44,7 @@ export default function QuickBookingModal({
       phone,
       email,
       trainingId,
+      trainingName,
       source: trainingId ? 'training' : 'header',
       message,
     });
@@ -94,22 +91,9 @@ export default function QuickBookingModal({
             <p className="text-sm leading-relaxed text-graphite">
               Мы получили заявку и перезвоним в ближайшее время, чтобы подтвердить запись.
             </p>
-            {!currentUser && (
-              <p className="text-sm leading-relaxed text-graphite">
-                Хотите отслеживать тренировки и историю записей? Создайте
-                аккаунт — это второй шаг, он не обязателен.
-              </p>
-            )}
-            <div className="flex flex-wrap gap-3">
-              {!currentUser && (
-                <Button to="/register" variant="primary" size="sm">
-                  Создать аккаунт
-                </Button>
-              )}
-              <Button variant="outline" size="sm" onClick={onClose}>
-                Готово
-              </Button>
-            </div>
+            <Button variant="outline" size="sm" onClick={onClose}>
+              Готово
+            </Button>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -161,7 +145,7 @@ export default function QuickBookingModal({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className={cls}
-                placeholder="vtoroedyhanie2@yandex.ru"
+                placeholder="you@example.com"
                 autoComplete="email"
               />
             </div>
@@ -184,16 +168,6 @@ export default function QuickBookingModal({
             <Button type="submit" variant="primary" className="w-full" disabled={sending}>
               {sending ? 'Отправка…' : 'Отправить заявку'}
             </Button>
-
-            {!currentUser && (
-              <p className="text-center text-xs text-graphite">
-                Уже занимались с нами?{' '}
-                <Link to="/login" className="font-semibold text-brand hover:underline">
-                  Войдите в кабинет
-                </Link>{' '}
-                — тогда запись появится там сразу.
-              </p>
-            )}
           </form>
         )}
       </div>

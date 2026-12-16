@@ -146,7 +146,7 @@ export default function CampsPage() {
 
           <p className="mt-10 flex items-center justify-center gap-2 text-center text-xs text-graphite">
             <CalendarDays className="h-3.5 w-3.5 text-brand" />
-            Даты и стоимость сборов обновляет администратор школы в личном кабинете
+            Даты и стоимость сборов обновляет школа — уточнить можно у администратора
           </p>
         </div>
       </section>

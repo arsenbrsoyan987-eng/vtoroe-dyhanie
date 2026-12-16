@@ -5,8 +5,7 @@ import Button from '../ui/Button';
 /**
  * Подарочный сертификат: номиналы и что по ним входит.
  *
- * Оформляется как «купон» — превью справа даёт понять, что дарят физически,
- * даже если сертификат приходит в личный кабинет.
+ * Оформляется как «купон» — превью справа даёт понять, что дарят физически.
  */
 
 export default function Certificate() {
@@ -39,7 +38,7 @@ export default function Certificate() {
                   <Check className="h-3.5 w-3.5 text-brand" />
                 </div>
                 <span className="text-sm text-ink">
-                  Сертификат не имеет срока действия и привязывается к аккаунту в личном кабинете.
+                  Сертификат не имеет срока действия и оформляется на имя получателя.
                 </span>
               </li>
               <li className="flex items-start gap-3">
@@ -53,7 +52,7 @@ export default function Certificate() {
             </ul>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <Button to="/register" variant="primary" size="lg">
+              <Button to="/certificate" variant="primary" size="lg">
                 Купить сертификат
               </Button>
               <p className="max-w-md text-xs leading-relaxed text-graphite">

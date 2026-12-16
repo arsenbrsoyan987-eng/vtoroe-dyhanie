@@ -19,8 +19,6 @@ const ROUTES = [
   '/news',
   '/results',
   '/privacy',
-  '/login',
-  '/cabinet',
 ];
 
 (async () => {
