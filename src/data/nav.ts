@@ -28,18 +28,21 @@ export const NAV_GROUPS: NavGroup[] = [
   {
     label: 'Направления',
     items: [
-      { path: '/directions/ski', label: 'Лыжи' },
+      { path: '/directions/ski', label: 'Лыжные гонки' },
       { path: '/directions/triathlon', label: 'Триатлон' },
       { path: '/directions/cycling', label: 'Велоспорт' },
       { path: '/directions/running', label: 'Бег' },
       { path: '/directions/trail', label: 'Трейлраннинг' },
       { path: '/directions/functional', label: 'Функциональная подготовка' },
-      { path: '/directions/hiking', label: 'Походы' },
     ],
   },
   {
-    label: 'Учебно-тренировочные сборы',
-    items: [{ path: '/camps', label: 'Все сборы' }],
+    label: 'Кемпы',
+    items: [{ path: '/camps', label: 'Кемпы (учебно-тренировочные сборы)' }],
+  },
+  {
+    label: 'Походы',
+    items: [{ path: '/directions/hiking', label: 'Все походы' }],
   },
   {
     label: 'Партнёрам',

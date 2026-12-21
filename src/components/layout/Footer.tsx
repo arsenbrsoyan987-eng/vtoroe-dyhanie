@@ -15,14 +15,14 @@ const CURRENT_YEAR = new Date().getFullYear();
 
 /** Ссылки колонки «Направления и программы» */
 const PROGRAM_LINKS = [
-  { to: '/directions/running', label: 'Бег' },
-  { to: '/directions/trail', label: 'Трейлраннинг' },
-  { to: '/directions/cycling', label: 'Велоспорт' },
-  { to: '/directions/hiking', label: 'Походы' },
   { to: '/directions/ski', label: 'Лыжные гонки' },
   { to: '/directions/triathlon', label: 'Триатлон' },
+  { to: '/directions/cycling', label: 'Велоспорт' },
+  { to: '/directions/running', label: 'Бег' },
+  { to: '/directions/trail', label: 'Трейлраннинг' },
   { to: '/directions/functional', label: 'Функциональная подготовка' },
-  { to: '/camps', label: 'Учебно-тренировочные сборы' },
+  { to: '/camps', label: 'Кемпы (учебно-тренировочные сборы)' },
+  { to: '/directions/hiking', label: 'Походы' },
 ];
 
 /** Служебная строка под колонками: разделы школы и документы */
