@@ -52,20 +52,45 @@ const SOURCE_LABEL: Record<string, string> = {
 
 function subject(lead: LeadEmail): string {
   const who = lead.name.trim() || 'Без имени';
-  const what = lead.source ? SOURCE_LABEL[lead.source] ?? lead.source : 'Заявка с сайта';
+  const what = lead.source ? SOURCE_LABEL[lead.source] ?? sourceLabel(lead.source) : 'Заявка с сайта';
   return `Заявка с сайта: ${what} — ${who}`;
+}
+
+/**
+ * Источник заявки: базовая метка плюс рекламные параметры.
+ *
+ * Формы дописывают к source метки Директа («direction-ski · yandex / cpc / ski»).
+ * Таблица SOURCE_LABEL знает только базовые значения, поэтому для составных
+ * строк берём до «·» и метки показываем отдельно.
+ */
+function sourceLabel(source: string): string {
+  const [base] = source.split('·');
+  return SOURCE_LABEL[base.trim()] ?? base.trim();
+}
+
+/** Рекламная часть источника: пустая строка, если заявка без меток */
+function attributionOf(source: string): string {
+  const parts = source.split('·');
+  return parts.length > 1 ? parts.slice(1).join('·').trim() : '';
 }
 
 /** Текст письма: одна и та же раскладка для обоих сервисов */
 function body(lead: LeadEmail): string {
+  const attribution = lead.source ? attributionOf(lead.source) : '';
   const lines = [
     'Новая заявка с сайта vtoroe-dyhanie.ru',
     '',
     `Имя: ${lead.name.trim() || '—'}`,
     `Телефон: ${lead.phone.trim() || '—'}`,
     `Email: ${lead.email?.trim() || '—'}`,
-    `Источник: ${lead.source ? SOURCE_LABEL[lead.source] ?? lead.source : '—'}`,
+    `Источник: ${lead.source ? sourceLabel(lead.source) : '—'}`,
   ];
+
+  // Рекламные метки — отдельной строкой: по ним видно, какая кампания
+  // заплатила за заявку
+  if (attribution) {
+    lines.push(`Кампания: ${attribution}`);
+  }
 
   if (lead.trainingName || lead.trainingId) {
     lines.push(`Тренировка: ${lead.trainingName ?? lead.trainingId}`);
@@ -87,7 +112,8 @@ function formSubmitPayload(lead: LeadEmail): Record<string, string> {
     Имя: lead.name.trim(),
     Телефон: lead.phone.trim(),
     Email: lead.email?.trim() || '',
-    Источник: lead.source ? SOURCE_LABEL[lead.source] ?? lead.source : '',
+    Источник: lead.source ? sourceLabel(lead.source) : '',
+    Кампания: lead.source ? attributionOf(lead.source) : '',
     Тренировка: lead.trainingName ?? lead.trainingId ?? '',
     Комментарий: lead.message?.trim() || '',
     Сообщение: body(lead),

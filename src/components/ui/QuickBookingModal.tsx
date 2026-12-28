@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useToast } from '../../context/ToastContext';
 import { leadsStore } from '../../store/leadsStore';
 import { trackGoal } from '../../lib/analytics';
+import { sourceWithAttribution } from '../../lib/attribution';
 import Button from './Button';
 import { X } from 'lucide-react';
 
@@ -40,18 +41,19 @@ export default function QuickBookingModal({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSending(true);
+    const source = trainingId ? 'training' : 'header';
     const result = await leadsStore.submit({
       name,
       phone,
       email,
       trainingId,
       trainingName,
-      source: trainingId ? 'training' : 'header',
+      source: sourceWithAttribution(source),
       message,
     });
     setSending(false);
     if (result.ok) {
-      trackGoal('lead', { source: trainingId ? 'training' : 'header' });
+      trackGoal('lead', { source });
       setSent(true);
     } else {
       toast(result.error, 'error');

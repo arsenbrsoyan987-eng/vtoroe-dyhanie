@@ -3,6 +3,7 @@ import { Check } from 'lucide-react';
 import { useToast } from '../../context/ToastContext';
 import { leadsStore } from '../../store/leadsStore';
 import { trackGoal } from '../../lib/analytics';
+import { sourceWithAttribution } from '../../lib/attribution';
 
 export interface LeadFormProps {
   /** Откуда пришла заявка: попадает в письмо школе вместе с контактами */
@@ -76,7 +77,9 @@ export default function LeadForm({
       phone,
       email,
       trainingId,
-      source,
+      // Метки Директа дописываются к источнику: по ним видно, какая
+      // кампания принесла заявку, а не только клик
+      source: sourceWithAttribution(source),
       message: note,
     });
     setSending(false);
