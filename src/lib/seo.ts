@@ -73,7 +73,13 @@ function canonicalPath(path: string) {
 }
 
 export function applySeo({ title, description, path = '/', image, noindex }: SeoOptions = {}) {
-  const fullTitle = title ? `${title} — ${SITE_NAME}` : ACTIVE_TITLE;
+  // Часть заголовков уже содержит название школы («О нас — школа «Второе Дыхание»»):
+  // второй суффикс давал «… — Второе дыхание — Второе дыхание» в выдаче.
+  const fullTitle = title
+    ? title.toLowerCase().includes(SITE_NAME.toLowerCase())
+      ? title
+      : `${title} — ${SITE_NAME}`
+    : ACTIVE_TITLE;
   const desc = description ?? ACTIVE_DESCRIPTION;
   const url = `${SITE_URL}${canonicalPath(path)}`;
   const img = image

@@ -1,6 +1,15 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { applySeo, hasPlaceholders, trainerSeo, STATIC_SEO, DIRECTION_SEO } from '../lib/seo';
+import {
+  applyJsonLd,
+  breadcrumbGraph,
+  campNode,
+  eventNode,
+  faqGraph,
+  trainerNode,
+  type Crumb,
+} from '../lib/structuredData';
 import { useTrainers } from '../store/trainersStore';
 import { useTrainings } from '../store/trainingsStore';
 import { useEvents } from '../store/eventsStore';
@@ -8,6 +17,7 @@ import { useNews } from '../store/newsStore';
 import { useCamps } from '../store/campsStore';
 import { useDirections } from '../store/directionsStore';
 import { useSettings } from '../store/settingsStore';
+import { DIRECTION_FAQ, LOYALTY_FAQ, CORPORATE_FAQ } from '../data/site';
 import { realValue } from '../lib/placeholder';
 
 /** Разделы без публичного контента — их не нужно показывать в поиске */
@@ -17,6 +27,29 @@ function isNoindex(pathname: string) {
 
 /** Карточка удалена, а адрес остался в карте сайта: показывать нечего */
 const DETAIL_ROUTE = /^\/(trainers|schedule|events|news|camps)\/[^/]+$/;
+
+/**
+ * Хлебные крошки разделов: путь к странице в выдаче вместо «главная › …».
+ * Ключ — маршрут без завершающего слэша.
+ */
+const SECTION_CRUMBS: Record<string, Crumb[]> = {
+  '/directions': [{ label: 'Направления' }],
+  '/schedule': [{ label: 'Направления' }],
+  '/trainers': [{ label: 'Команда' }],
+  '/events': [{ label: 'Мероприятия' }],
+  '/camps': [{ label: 'Сборы' }],
+  '/routes': [{ label: 'Маршруты' }],
+  '/news': [{ label: 'Новости' }],
+  '/results': [{ label: 'Результаты' }],
+  '/zones': [{ label: 'Площадки' }],
+  '/corporate': [{ label: 'Корпоративный спорт' }],
+  '/loyalty': [{ label: 'Программа лояльности' }],
+  '/certificate': [{ label: 'Подарочный сертификат' }],
+  '/about': [{ label: 'О школе' }],
+  '/partners': [{ label: 'Партнёры' }],
+  '/vacancies': [{ label: 'Вакансии' }],
+  '/privacy': [{ label: 'Политика конфиденциальности' }],
+};
 
 /**
  * Подставляет заголовок и описание под текущий маршрут.
@@ -55,6 +88,10 @@ export default function Seo() {
           image: trainer.photo,
           noindex: seo.incomplete,
         });
+        applyJsonLd([
+          ...breadcrumbGraph([{ label: 'Команда', path: '/trainers' }, { label: realValue(trainer.name) }]),
+          trainerNode(trainer),
+        ]);
         return;
       }
     }
@@ -65,6 +102,10 @@ export default function Seo() {
       const dir = directions.find((d) => d.id === directionMatch[1]);
       if (seo && dir) {
         applySeo({ ...seo, path: pathname, image: dir.imageUrl });
+        applyJsonLd([
+          ...breadcrumbGraph([{ label: 'Направления', path: '/directions' }, { label: dir.name }]),
+          ...faqGraph(DIRECTION_FAQ[dir.id] ?? DIRECTION_FAQ.common),
+        ]);
         return;
       }
     }
@@ -89,6 +130,12 @@ export default function Seo() {
           path: pathname,
           noindex: hasPlaceholders([training.name, training.location, training.trainer]),
         });
+        applyJsonLd(
+          breadcrumbGraph([
+            { label: 'Направления', path: '/directions' },
+            { label: training.name },
+          ]),
+        );
         return;
       }
     }
@@ -105,6 +152,10 @@ export default function Seo() {
           image: event.images[0],
           noindex: hasPlaceholders([event.name, event.location, event.fullDescription]),
         });
+        applyJsonLd([
+          ...breadcrumbGraph([{ label: 'Мероприятия', path: '/events' }, { label: event.name }]),
+          eventNode(event),
+        ]);
         return;
       }
     }
@@ -120,6 +171,9 @@ export default function Seo() {
           image: item.image,
           noindex: hasPlaceholders([item.title, item.content]),
         });
+        applyJsonLd(
+          breadcrumbGraph([{ label: 'Новости', path: '/news' }, { label: item.title }]),
+        );
         return;
       }
     }
@@ -135,12 +189,17 @@ export default function Seo() {
           path: pathname,
           image: camp.image,
         });
+        applyJsonLd([
+          ...breadcrumbGraph([{ label: 'Сборы', path: '/camps' }, { label: camp.name }]),
+          campNode(camp),
+        ]);
         return;
       }
     }
 
     if (isNoindex(pathname)) {
       applySeo({ path: pathname, noindex: true });
+      applyJsonLd([]);
       return;
     }
 
@@ -148,6 +207,7 @@ export default function Seo() {
     // Держать её в индексе нельзя — иначе сайт копит битые ссылки.
     if (DETAIL_ROUTE.test(pathname)) {
       applySeo({ title: 'Страница не найдена', path: pathname, noindex: true });
+      applyJsonLd([]);
       return;
     }
 
@@ -160,11 +220,23 @@ export default function Seo() {
         description: meta.description || undefined,
         path: pathname,
       });
+      const faq =
+        pathname === '/loyalty'
+          ? LOYALTY_FAQ
+          : pathname === '/corporate'
+            ? CORPORATE_FAQ
+            : undefined;
+      const crumbs = SECTION_CRUMBS[pathname];
+      applyJsonLd([
+        ...(crumbs ? breadcrumbGraph(crumbs) : []),
+        ...faqGraph(faq),
+      ]);
       return;
     }
 
     // Неизвестный маршрут — отдаём общие метаданные главной
     applySeo({ path: '/' });
+    applyJsonLd([]);
   }, [pathname, trainers, trainings, events, news, camps, directions, settings]);
 
   return null;
