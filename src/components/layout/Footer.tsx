@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { telHref } from '../../data/club';
+import { trackLinkClick } from '../../lib/analytics';
 import { SOCIAL_ICONS, type SocialId } from '../../data/socials';
 import { useSetting, useSettingList } from '../../store/settingsStore';
 import { useSections } from '../../store/sectionsStore';
@@ -113,13 +114,21 @@ export default function Footer() {
               <li className="text-white/60">{city}</li>
               {phones.map((phone) => (
                 <li key={phone}>
-                  <a href={telHref(phone)} className="text-base font-semibold text-white transition-colors hover:text-brand">
+                  <a
+                    href={telHref(phone)}
+                    onClick={trackLinkClick('phone_click', 'footer')}
+                    className="text-base font-semibold text-white transition-colors hover:text-brand"
+                  >
                     {phone}
                   </a>
                 </li>
               ))}
               <li>
-                <a href={`mailto:${email}`} className="text-white/60 transition-colors hover:text-white">
+                <a
+                  href={`mailto:${email}`}
+                  onClick={trackLinkClick('email_click', 'footer')}
+                  className="text-white/60 transition-colors hover:text-white"
+                >
                   {email}
                 </a>
               </li>

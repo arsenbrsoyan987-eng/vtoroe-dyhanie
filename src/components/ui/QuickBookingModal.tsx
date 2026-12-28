@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useToast } from '../../context/ToastContext';
 import { leadsStore } from '../../store/leadsStore';
+import { trackGoal } from '../../lib/analytics';
 import Button from './Button';
 import { X } from 'lucide-react';
 
@@ -50,6 +51,7 @@ export default function QuickBookingModal({
     });
     setSending(false);
     if (result.ok) {
+      trackGoal('lead', { source: trainingId ? 'training' : 'header' });
       setSent(true);
     } else {
       toast(result.error, 'error');

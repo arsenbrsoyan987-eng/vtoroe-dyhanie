@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useSetting, useSettingList } from '../../store/settingsStore';
 import { useSections } from '../../store/sectionsStore';
 import { telHref } from '../../data/club';
+import { trackLinkClick } from '../../lib/analytics';
 import { NAV_GROUPS, NAV_LABELS } from '../../data/nav';
 import Button from '../ui/Button';
 import {
@@ -63,7 +64,11 @@ export default function MegaHeader() {
         <span>{city}</span>
         <div className="flex items-center gap-4">
           {phone && (
-            <a href={telHref(phone)} className="text-white hover:text-brand transition-colors">
+            <a
+              href={telHref(phone)}
+              onClick={trackLinkClick('phone_click', 'header-top')}
+              className="text-white hover:text-brand transition-colors"
+            >
               {phone}
             </a>
           )}
@@ -163,6 +168,7 @@ export default function MegaHeader() {
           {phone && (
             <a
               href={telHref(phone)}
+              onClick={trackLinkClick('phone_click', 'header-cta')}
               className="hidden md:inline-flex items-center gap-2 rounded-full bg-brand px-4 py-2 text-xs font-semibold uppercase tracking-wide text-white transition-all hover:bg-brand-dark active:scale-95"
             >
               <Phone className="h-3.5 w-3.5 shrink-0" />

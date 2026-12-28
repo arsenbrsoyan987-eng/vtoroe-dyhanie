@@ -7,6 +7,7 @@ import { useTrainings } from '../store/trainingsStore';
 import { useDirections } from '../store/directionsStore';
 import { formatDate, isPastDate } from '../lib/date';
 import { displayValue, realValue } from '../lib/placeholder';
+import { trackLinkClick } from '../lib/analytics';
 import { EMPTY_SECTION } from '../data/site';
 
 export default function TrainerDetailPage() {
@@ -107,6 +108,7 @@ export default function TrainerDetailPage() {
               {phone && (
                 <a
                   href={`tel:${phone.replace(/[^\d+]/g, '')}`}
+                  onClick={trackLinkClick('phone_click', 'trainer-card')}
                   className="inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-[0.7rem] font-semibold uppercase tracking-wide text-white transition-colors hover:bg-white hover:text-ink"
                 >
                   <Phone className="h-3.5 w-3.5" />
@@ -116,6 +118,7 @@ export default function TrainerDetailPage() {
               {email && (
                 <a
                   href={`mailto:${email}`}
+                  onClick={trackLinkClick('email_click', 'trainer-card')}
                   className="inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-[0.7rem] font-semibold uppercase tracking-wide text-white transition-colors hover:bg-white hover:text-ink"
                 >
                   <Mail className="h-3.5 w-3.5" />

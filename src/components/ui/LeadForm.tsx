@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Check } from 'lucide-react';
 import { useToast } from '../../context/ToastContext';
 import { leadsStore } from '../../store/leadsStore';
+import { trackGoal } from '../../lib/analytics';
 
 export interface LeadFormProps {
   /** Откуда пришла заявка: попадает в письмо школе вместе с контактами */
@@ -81,6 +82,8 @@ export default function LeadForm({
     setSending(false);
 
     if (result.ok) {
+      // Цель для Метрики: по ней реклама считает цену заявки
+      trackGoal('lead', { source });
       setSent(true);
     } else {
       toast(result.error, 'error');
