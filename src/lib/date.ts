@@ -43,3 +43,22 @@ export function formatDate(iso: string, withWeekday = true): string {
     ...(withWeekday ? { weekday: 'short' as const } : {}),
   });
 }
+
+/**
+ * Диапазон дней: «12—19 июня» или «12 июня», если сбор однодневный.
+ *
+ * Формат нужен и в списке сборов, и в карточке — одинаковый, иначе один и тот
+ * же выезд читается по-разному на разных страницах.
+ */
+export function dateRange(start: string, end?: string): string {
+  if (!end || end === start) return formatDate(start, false);
+  const a = new Date(`${start}T12:00:00`);
+  const b = new Date(`${end}T12:00:00`);
+  const sameMonth = a.getMonth() === b.getMonth();
+  const left = a.toLocaleDateString('ru-RU', {
+    day: 'numeric',
+    ...(sameMonth ? {} : { month: 'long' }),
+  });
+  const right = b.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
+  return `${left} — ${right}`;
+}

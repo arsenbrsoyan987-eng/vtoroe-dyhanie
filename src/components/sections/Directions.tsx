@@ -2,15 +2,27 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { useDirections } from '../../store/directionsStore';
 import { DIRECTION_TILE_NOTE } from '../../data/site';
+import { isSkiSeason } from '../../lib/season';
 
 /**
  * Сетка направлений — витрина из плиток с фото.
  *
  * Плитки идут в две колонки на мобильном и в четыре на широком экране:
  * так первые четыре направления помещаются в один ряд без «хвоста».
+ *
+ * Зимой лыжи встают первыми и занимают двойную ширину: это направление,
+ * которое сейчас ищут, — прятать его в общем ряду значит терять запись.
  */
 export default function Directions() {
   const directions = useDirections();
+  const season = isSkiSeason();
+
+  const ordered = season
+    ? [
+        ...directions.filter((d) => d.id === 'ski'),
+        ...directions.filter((d) => d.id !== 'ski'),
+      ]
+    : directions;
 
   return (
     <section className="bg-paper py-20 lg:py-28">
@@ -32,11 +44,13 @@ export default function Directions() {
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {directions.map((dir) => (
+          {ordered.map((dir) => (
             <Link
               key={dir.id}
               to={`/directions/${dir.id}`}
-              className="group relative block aspect-[3/4] overflow-hidden rounded-2xl bg-mist"
+              className={`group relative block aspect-[3/4] overflow-hidden rounded-2xl bg-mist ${
+                season && dir.id === 'ski' ? 'lg:col-span-2 lg:aspect-[3/2]' : ''
+              }`}
             >
               <img
                 src={dir.imageUrl}

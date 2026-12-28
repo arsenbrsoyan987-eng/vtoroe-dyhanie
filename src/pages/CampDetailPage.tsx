@@ -3,21 +3,8 @@ import Button from '../components/ui/Button';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import LeadForm from '../components/ui/LeadForm';
 import { useCamp } from '../store/campsStore';
-import { formatDate } from '../lib/date';
+import { dateRange } from '../lib/date';
 import { ArrowLeft, CalendarDays, Check, MapPin, Wallet } from 'lucide-react';
-
-function dateRange(start: string, end?: string) {
-  if (!end || end === start) return formatDate(start, false);
-  const a = new Date(`${start}T12:00:00`);
-  const b = new Date(`${end}T12:00:00`);
-  const sameMonth = a.getMonth() === b.getMonth();
-  const left = a.toLocaleDateString('ru-RU', {
-    day: 'numeric',
-    ...(sameMonth ? {} : { month: 'long' }),
-  });
-  const right = b.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
-  return `${left} — ${right}`;
-}
 
 export default function CampDetailPage() {
   const { id } = useParams<{ id: string }>();

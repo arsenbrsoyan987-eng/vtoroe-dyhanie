@@ -1,5 +1,8 @@
 import Hero from '../components/sections/Hero';
 import About from '../components/sections/About';
+import SkiSeason from '../components/sections/SkiSeason';
+import CorporatePromo from '../components/sections/CorporatePromo';
+import UpcomingCamps from '../components/sections/UpcomingCamps';
 import Directions from '../components/sections/Directions';
 import Philosophy from '../components/sections/Philosophy';
 import TrainingFormats from '../components/sections/TrainingFormats';
@@ -19,6 +22,10 @@ export default function HomePage() {
     <>
       <Hero />
       <About />
+      {/* Три канала, которые школа продаёт сейчас: лыжи, корпоратив, сборы */}
+      <SkiSeason />
+      <CorporatePromo />
+      <UpcomingCamps />
       <Philosophy />
       <Directions />
       <TrainingFormats />

@@ -2,23 +2,9 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, CalendarDays, MapPin, Wallet } from 'lucide-react';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import { usePublishedCamps } from '../store/campsStore';
-import { formatDate, isPastDate } from '../lib/date';
+import { dateRange, isPastDate } from '../lib/date';
 import { countNoun } from '../lib/plural';
 import { EMPTY_SECTION } from '../data/site';
-
-/** «12–19 июня» или «12 июня», если сбор однодневный */
-function dateRange(start: string, end?: string) {
-  if (!end || end === start) return formatDate(start, false);
-  const a = new Date(`${start}T12:00:00`);
-  const b = new Date(`${end}T12:00:00`);
-  const sameMonth = a.getMonth() === b.getMonth();
-  const left = a.toLocaleDateString('ru-RU', {
-    day: 'numeric',
-    ...(sameMonth ? {} : { month: 'long' }),
-  });
-  const right = b.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
-  return `${left} — ${right}`;
-}
 
 export default function CampsPage() {
   const camps = usePublishedCamps();
