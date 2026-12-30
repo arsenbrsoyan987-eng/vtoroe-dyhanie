@@ -18,8 +18,11 @@ import { useDirections } from '../store/directionsStore';
 import { useSetting, useSettingList } from '../store/settingsStore';
 import { telHref } from '../data/club';
 import {
+  CORPORATE_BENEFITS,
   CORPORATE_FAQ,
   CORPORATE_FORMATS,
+  CORPORATE_INCLUDES,
+  CORPORATE_SKILLS,
   CORPORATE_STEPS,
   CORPORATE_TEAM_SIZES,
 } from '../data/site';
@@ -91,12 +94,13 @@ export default function CorporatePage() {
             Для бизнеса
           </span>
           <h1 className="display max-w-3xl text-[2.5rem] sm:text-6xl lg:text-7xl">
-            Спорт для вашей команды
+            Корпоративные тренировки и тимбилдинг
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/65 sm:text-lg">
-            Организуем тренировки, соревнования и спортивные дни для компаний
-            любого размера. Направления школы — лыжи, триатлон, вело, бег,
-            трейл, функциональная подготовка и походы.
+            Превращаем обычные рабочие уикенды в активные и запоминающиеся
+            события: укрепляем здоровье команды и снижаем уровень стресса.
+            Зима — лыжня и эстафеты, остальное время года — бег, вело,
+            трейл и функциональная подготовка.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -138,10 +142,17 @@ export default function CorporatePage() {
       {/* Форматы */}
       <section className="bg-paper py-16 lg:py-24">
         <div className="container-x">
-          <span className="eyebrow mb-4">Форматы</span>
-          <h2 className="display max-w-2xl text-4xl text-ink sm:text-5xl">
-            Что можно провести
-          </h2>
+          <div className="max-w-2xl">
+            <span className="eyebrow mb-4">Форматы</span>
+            <h2 className="display text-4xl text-ink sm:text-5xl">Что можно провести</h2>
+            <p className="mt-5 text-base leading-relaxed text-graphite">
+              Постоянная конкурентная борьба и стресс делают корпоративный спорт
+              не модной тенденцией, а необходимостью: он укрепляет командный дух,
+              развивает взаимопонимание между сотрудниками и улучшает атмосферу
+              в коллективе. Работаете в команде и хотите повысить сплочённость —
+              начните с одного формата, дальше соберём серию.
+            </p>
+          </div>
 
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {OFFERS.map((item) => (
@@ -188,8 +199,80 @@ export default function CorporatePage() {
         </div>
       </section>
 
-      {/* Шаги внедрения */}
+      {/* Зачем компании */}
+      <section className="bg-navy py-16 text-paper lg:py-24">
+        <div className="container-x">
+          <div className="max-w-2xl">
+            <span className="eyebrow mb-4 text-brand">Зачем это нужно</span>
+            <h2 className="display text-4xl sm:text-5xl">
+              Что даёт корпоративная тренировка
+            </h2>
+            <p className="mt-5 text-base leading-relaxed text-white/70">
+              Корпоративный спорт — не развлечение за счёт бюджета, а рабочий
+              инструмент: он укрепляет здоровье команды, снижает уровень стресса
+              и превращает обычный уикенд в событие, которое сотрудники вспоминают.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+            {CORPORATE_BENEFITS.map((item) => (
+              <div key={item.title} className="border-t border-white/15 pt-5">
+                <h3 className="text-base font-bold leading-snug text-white">{item.title}</h3>
+                <p className="mt-2.5 text-[0.85rem] leading-relaxed text-white/65">
+                  {item.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Чему научится команда */}
       <section className="bg-paper py-16 lg:py-24">
+        <div className="container-x grid gap-12 lg:grid-cols-2">
+          <div>
+            <span className="eyebrow mb-4">Программа</span>
+            <h2 className="display text-4xl text-ink sm:text-5xl">Чему научится команда</h2>
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-graphite">
+              Тренеры ставят технику с нуля и доводят её до уверенной: конёк или
+              классика — на выбор компании. К концу серии сотрудники не боятся
+              подъёма и не стесняются идти в общей группе.
+            </p>
+            <ul className="mt-7 space-y-3">
+              {CORPORATE_SKILLS.map((skill) => (
+                <li key={skill} className="flex items-start gap-2.5 text-sm text-graphite">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+                  {skill}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="rounded-2xl bg-mist p-6 sm:p-8">
+            <h3 className="display text-2xl text-ink">Что входит в тренировку</h3>
+            <p className="mt-3 text-sm leading-relaxed text-graphite">
+              Состав одинаковый для группы любого размера — меняется только
+              длительность и количество тренеров.
+            </p>
+            <ul className="mt-6 space-y-3.5">
+              {CORPORATE_INCLUDES.map((item) => (
+                <li key={item} className="flex items-start gap-3 text-sm text-ink">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 border-t border-line pt-5 text-[0.82rem] leading-relaxed text-graphite">
+              Лыжи, палки и ботинки выдаём на тренировку. Если у сотрудника нет
+              своей экипировки, подбираем инвентарь по размеру — это входит в
+              стоимость занятия.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Шаги внедрения */}
+      <section className="bg-mist py-16 lg:py-24">
         <div className="container-x">
           <span className="eyebrow mb-4">Процесс</span>
           <h2 className="display max-w-2xl text-4xl text-ink sm:text-5xl">
